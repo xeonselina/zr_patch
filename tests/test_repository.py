@@ -10,7 +10,7 @@ from tools.check_repository import ROOT, check_content, check_path, check_reposi
 @pytest.mark.parametrize("name", [
     "test.BiN", "test.BI", "data.RAW12", "private/a.md", "captures/t.json",
     "data.pcapng", "sample.bin.py", "trace.zip", "local_data/a.json",
-    "donors/file.json", "recovered/sample.md", "other/.gitkeep",
+    "donors/file.json", "recovered/sample.md", "other/.gitkeep", "patch.fxpatch",
 ])
 def test_disallowed_path(name):
     with pytest.raises(ValueError):

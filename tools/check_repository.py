@@ -11,7 +11,7 @@ TEXT_NAMES = {".gitignore", "Dockerfile", "requirements.txt", "LICENSE"}
 PRIVATE = {".local", ".venv", "local_data", "captures", "dumps", "private", "resources", "traces",
            "donors", "recovered"}
 OSS_MARKER = "reference/nikon-oss/.gitkeep"
-FORBIDDEN = re.compile(r"\.(?:bi|bin|raw\d*|nef|pcap(?:ng)?|cap|dump|dmp|trace|img|rom|pem|key)(?:\.|$)", re.I)
+FORBIDDEN = re.compile(r"\.(?:bi|bin|raw\d*|nef|pcap(?:ng)?|cap|dump|dmp|trace|img|rom|pem|key|fxpatch)(?:\.|$)", re.I)
 
 
 def check_path(name):
@@ -70,9 +70,11 @@ def check_repository(root=ROOT):
 
     probes = {
         "donors/example.json", "recovered/example.json",
-        "ZR__0200.bin", "sample.BI", "captures/example.json", ".local/probe",
+        "ZR__0200.bin", "sample.BI", "sample.fxpatch",
+        "captures/example.json", ".local/probe",
         "sample.pcapng", "reference/nikon-oss/ZR_v1.11-GPL_sources.tar.xz",
         "reference/nikon-oss/ZR_v2.00-GPL_sources/linux/COPYING",
+        "reference/fenestra-r3/Fenestra-Z9-C532-r3.fxpatch",
     }
     ignored = git("check-ignore", "--no-index", "-z", "--stdin",
                   data=b"".join(p.encode() + b"\0" for p in probes))

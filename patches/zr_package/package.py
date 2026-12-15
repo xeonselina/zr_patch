@@ -134,9 +134,20 @@ class Directory:
                 "main_module_sha256": sha(self.main), "main_payload_sha256": sha(self.main[:-2])}
 
 
-def parse_plaintext(data):
-    body = memoryview(data)
-    count, cursor = directory_header(body)
+def zr_tail(digest):
+    """Compute the 12-byte MSVC LCG tail derived from digest[0] (steps 20..31)."""
+    if len(digest) != 20:
+        raise ValueError("expected 20-byte SHA-1 digest")
+    state = digest[0]
+    out = bytearray()
+    for step in range(32):
+        state = (214013 * state + 2531011) & 0xffffffff
+        if step >= 20:
+            out.append((state >> 16) & 0xff)
+    return bytes(out)
+
+
+def _parse_with_layout(body, count, cursor, aligned16):
     limit = len(body) - TRAILER
     modules = []
     names = set()
@@ -147,9 +158,12 @@ def parse_plaintext(data):
         if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", name) or name in names:
             raise ValueError(f"entry {index}: invalid or duplicate module name")
         names.add(name)
-        if r0 or r1 or offset != cursor or size < 3 or offset + size > limit:
+        expected = ((cursor + 15) & ~15) if aligned16 else cursor
+        if r0 or r1 or offset != expected or size < 3 or offset + size > limit:
             raise ValueError(f"entry {index}: invalid module bounds or reserved words")
-        cursor += size
+        if aligned16 and any(body[cursor:offset]):
+            raise ValueError(f"entry {index}: nonzero alignment padding")
+        cursor = offset + size
         module = body[offset:cursor]
         crc = int.from_bytes(module[-2:], "big")
         if binascii.crc_hqx(module[:-2], 0) != crc:
@@ -158,15 +172,35 @@ def parse_plaintext(data):
             "name": name, "body_offset": offset, "size_bytes": size,
             "crc16": f"{crc:04x}", "sha256": sha(module),
         })
-        if re.fullmatch(r"eg\d{4}_[a-zA-Z0-9]+(?:\.bi)?|MAIN(?:\.bi)?", name):
+        if re.fullmatch(r"eg\d{4}_[a-zA-Z0-9]+(?:\.bi?)?|MAIN(?:\.bi)?", name):
             candidates.append(module)
-    if cursor != limit or body[-14:] != bytes(14):
+    end = ((cursor + 15) & ~15) if aligned16 else cursor
+    if end != limit or (aligned16 and any(body[cursor:limit])) or body[-14:] != bytes(14):
         raise ValueError("unexpected trailer or unaccounted bytes")
     if binascii.crc_hqx(body[:limit], 0) != int.from_bytes(body[limit:limit + 2], "big"):
         raise ValueError("body CRC16 mismatch")
     if len(candidates) != 1:
         raise ValueError("missing or ambiguous MAIN module")
     return Directory(modules, candidates[0], sha(body))
+
+
+def parse_plaintext(data, *, layout="auto"):
+    """Parse either legacy contiguous or modern 16-byte aligned plaintext body."""
+    if layout not in ("auto", "contiguous", "aligned16"):
+        raise ValueError(f"unsupported layout: {layout!r}")
+    body = memoryview(data)
+    count, cursor = directory_header(body)
+    if layout == "contiguous":
+        return _parse_with_layout(body, count, cursor, False)
+    if layout == "aligned16":
+        return _parse_with_layout(body, count, cursor, True)
+    try:
+        return _parse_with_layout(body, count, cursor, False)
+    except ValueError as err_contig:
+        try:
+            return _parse_with_layout(body, count, cursor, True)
+        except ValueError:
+            raise err_contig from None
 
 
 def extract_main(root, directory):

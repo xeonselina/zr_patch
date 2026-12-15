@@ -222,6 +222,30 @@ def validate_crc16_spec(documents):
             raise ValueError("inconsistent ZR C 2.00 CRC16 readiness row")
 
 
+def validate_chklib_analysis(documents):
+    chk = documents["zr200-chklib-analysis.json"]
+    if chk["container_sha256"] != documents["input.json"]["sha256"]:
+        raise ValueError("ChkLib analysis input mismatch")
+    artifacts = documents["zr200-symbols-seed.json"]["artifacts"]
+    block = chk["shared_data_block"]
+    for row in chk["verified_legacy_models"]:
+        if artifacts.get(row["eg_filename"], {}).get("sha256") != row["eg_sha256"]:
+            raise ValueError(f"ChkLib eg SHA-256 mismatch: {row['eg_filename']}")
+        seed_off = int(row["seed_file_offset"], 16)
+        want_ta = 0x40160000 + (seed_off + block["table_a_rel_to_seed"] - 0x20)
+        want_tb = 0x40160000 + (seed_off + block["table_b_rel_to_seed"] - 0x20)
+        if int(row["table_a_va"], 16) != want_ta or int(row["table_b_va"], 16) != want_tb:
+            raise ValueError(f"ChkLib table VA inconsistent for {row['model']}")
+        acc = 0
+        for ch in row["model_str"].encode("ascii"):
+            d = (ch - 48) if 48 <= ch <= 57 else (ch % 10)
+            acc = (acc * 10 + d) & 0xff
+        mid = int(row["model_id"], 16)
+        idx_b = (mid ^ (mid >> 8) ^ (mid >> 16) ^ (mid >> 24)) & 0xff
+        if row["index_a"] != acc or row["index_b"] != idx_b:
+            raise ValueError(f"ChkLib derived index mismatch for {row['model']}")
+
+
 def validate(documents, schema):
     Draft202012Validator.check_schema(schema)
     Draft202012Validator(schema).validate(documents)
@@ -232,6 +256,7 @@ def validate(documents, schema):
     validate_dtb_reference(documents)
     validate_mainos_errata(documents)
     validate_crc16_spec(documents)
+    validate_chklib_analysis(documents)
     for filename, field in (("memory-map.json", "regions"), ("symbols.json", "symbols"),
                             ("zr200-symbols-seed.json", "symbols"),
                             ("caves.json", "caves"), ("unknowns.json", "unknowns")):

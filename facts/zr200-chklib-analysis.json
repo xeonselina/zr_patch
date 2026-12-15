@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "container_sha256": "3a0fc6a5d1de5db10075e12e9754a83717fb63457897d5c6d1f9a74db4612c50",
+  "stage": "stage-a2-chklib-reference-analysis",
+  "scope_note": "Derived from offline disassembly of local Z8 C 3.12 and Z9 C 5.33 plaintext Main OS images. Establishes legacy EXPEED 7 ChkLib derivation mechanics; ZR C 2.00 actual suffix remains unverified until full ZR C 2.00 plaintext is available.",
+  "va_mapping_finding": {
+    "rule": "VA = 0x40160000 + (eg_file_offset - 0x20) in legacy Z8/Z9 eg*.bi files",
+    "reason_previous_scan_missed": "Legacy eg*.bi begins with a 32-byte (0x20) prefix before the loaded reset stub at 0x40160000; prior scans tested +0x0 and -0x40 rather than -0x20.",
+    "zr200_v2_window_origin_va": "0x40160040"
+  },
+  "shared_data_block": {
+    "seed_bytes": 8,
+    "seed_sha256": "74a0e9d7f5aefabf2c2a3de99f0f14486d58a3248ce68cae8ea370cc32d0df84",
+    "table_a_bytes": 256,
+    "table_a_rel_to_seed": -258,
+    "table_a_sha256": "d13fee2ac88df8212c08fed12e11a7c5d20a23fbb14ae8f08f8c96f232f2a672",
+    "table_b_bytes": 256,
+    "table_b_rel_to_seed": -514,
+    "table_b_sha256": "e191ac095f2bb26c97fab2ce18f23cc36460d2f68fb3947841262c02e1a42069",
+    "z8_and_z9_tables_byte_identical": true
+  },
+  "derivation_algorithm": {
+    "index_a_rule": "acc = 0; for ch in model_str: d = (ch - 48) if isdigit(ch) else (ch % 10); acc = (acc * 10 + d) & 0xff; a = TABLE_A[acc]",
+    "index_b_rule": "idx_b = (model_id ^ (model_id >> 8) ^ (model_id >> 16) ^ (model_id >> 24)) & 0xff; b = TABLE_B[idx_b]",
+    "lcg_keystream_rule": "step = (a * 0x260) & 0xffffffff; acc = b; for i in 0..7: acc = (acc + step) & 0xffffffff; out[i] = seed[i] ^ (acc & 0xff); step = (step + a) & 0xffffffff"
+  },
+  "verified_legacy_models": [
+    {
+      "model": "Nikon Z8 C 3.12",
+      "eg_filename": "z8_0312_eg.bi",
+      "eg_sha256": "896b5cb7d3b05fc98bb25b97f6f72b0085b8ac37c63cb1aa7b23c1b20a6f34a4",
+      "caller_va": "0x41027854",
+      "transform_va": "0x41192c64",
+      "seed_file_offset": "0x4a2a410",
+      "table_a_va": "0x44b8a2ee",
+      "table_b_va": "0x44b8a1ee",
+      "flags": "0x40000088",
+      "model_id": "0x451",
+      "model_str": "Z_8",
+      "index_a": 58,
+      "index_b": 85,
+      "derived_a": 127,
+      "derived_b": 223,
+      "verified_against_outer_sha1": true
+    },
+    {
+      "model": "Nikon Z9 C 5.33",
+      "eg_filename": "z9_0533_eg.bi",
+      "eg_sha256": "c5c6654aaa9c3bfc7056dc7bc9ef491be33f25ef70cadb9dfe6d42b276218160",
+      "caller_va": "0x4102c180",
+      "transform_va": "0x41197e3c",
+      "seed_file_offset": "0x3c932b0",
+      "table_a_va": "0x43df318e",
+      "table_b_va": "0x43df308e",
+      "flags": "0x40000088",
+      "model_id": "0x450",
+      "model_str": "Z_9",
+      "index_a": 59,
+      "index_b": 84,
+      "derived_a": 149,
+      "derived_b": 221,
+      "verified_against_outer_sha1": true
+    }
+  ],
+  "zr200_status": {
+    "status": "hypothesis",
+    "candidate_a_by_model_str": {
+      "ZR": 109,
+      "ZR_": 31,
+      "ZR__": 199,
+      "Z_R": 227
+    },
+    "note": "Once full ZR C 2.00 plaintext body.dec is available, tools/zr200_day0_unpack.py --solve-suffix-seed can validate the exact 8-byte suffix against ZR__0200.bin[0x240:0x254] directly in seconds, and Ghidra on full MAIN.bin can inspect the exact ZR updater caller."
+  },
+  "evidence": [
+    {
+      "command": "python tools/gate.py"
+    }
+  ]
+}

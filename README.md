@@ -87,7 +87,15 @@ Nikon ZR C 2.00 离线研究基线。先读 [AGENTS.md](AGENTS.md)。工程只�
 
 前两条只核对可观测数据；最后一条要求全部模块 CRC、MAIN 扫描和两份导出文件均通过，缺明文时应失败。默认门禁会打印 `blocked_no_verified_main`，正式符号和 Cave 的空数组表示未执行完整扫描，并非没有命中。`tools/scan_base.py --write` 更新容器和完整 MAIN 的观测文件，已有不一致证据不会被覆盖。
 
-`patches/zr_package/package.py` 实现的是候选明文格式校验器，不是 ZR 解码器。`patch.py --check` 和 `--extract-main` 默认只读原包；目录、模块连续性、名称唯一性、各模块与整个 body 的 CRC-16/XMODEM 以及尾部填充全部通过才允许导出。明文格式当前仅通过合成测试，不能据此宣称 ZR 沿用该布局。
+`patches/zr_package/package.py` 实现的是候选明文格式校验器，不是 ZR 解码器。`patch.py --check` 和 `--extract-main` 默认只读原包；目录、模块连续性（支持旧版连续和现代 16 字节零填充对齐两种布局）、名称唯一性、各模块与整个 body 的 CRC-16/XMODEM 以及尾部填充全部通过才允许导出。明文格式当前仅通过合成测试与旧版 Z8/Z9 验证，不能据此宣称未解密原包已通过验证。
+
+若后续在自有 ZR C 2.00 上通过只读方式取得本地 48 字节 AES-256-CTR 材料（严禁提交或外发），可直接使用 `tools/zr200_day0_unpack.py` 执行离线解密、16 字节对齐目录与全量 CRC16 校验、无改动原包逐字节往返自检及独占导出 `.local/stock/body.dec`（只读验收，不生成修改版固件）：
+
+```sh
+.venv/bin/python tools/zr200_day0_unpack.py --key-file .local/stock/zr_aes_key_iv.bin --solve-suffix-seed 138c3f279ade6b59 --write-body
+```
+
+完整背景、模拟器和 Fenestra 绑定清单、Stage A2 `FirmwareChkLib` 分析以及真机到货操作检查单见 `docs/zr200-roadmap-and-landscape.md`、`docs/zr200-qemu-fenestra-inventory.md`、`docs/zr200-day0-arrival-checklist.md` 与 `facts/zr200-chklib-analysis.json`。
 
 若另有经授权且来源可核实的同版本明文 body（从空格标签开始，含尾部），放入忽略路径 `.local/stock/body.dec`。显式传入独立校验的 body 摘要，工具不自动信任同名文件：
 

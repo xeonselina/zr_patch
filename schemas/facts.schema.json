@@ -7,8 +7,97 @@
                "zr200-directory.json", "zr200-donors.json", "zr200-keystream-map.json",
                "zr200-peer-directories.json", "zr200-digest-suffix.json", "zr200-symbols-seed.json",
                "zr200-stage-b-evidence.json", "zr200-linux-reference.json", "zr200-dtb-reference.json",
-               "zr200-mainos-errata.json", "zr200-crc16-spec.json"],
+               "zr200-mainos-errata.json", "zr200-crc16-spec.json", "zr200-fenestra-r3-analysis.json",
+               "zr200-chklib-analysis.json"],
   "properties": {
+    "zr200-chklib-analysis.json": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "container_sha256", "stage", "scope_note", "va_mapping_finding",
+                   "shared_data_block", "derivation_algorithm", "verified_legacy_models",
+                   "zr200_status", "evidence"],
+      "properties": {
+        "schema_version": {"const": 1},
+        "container_sha256": {"$ref": "#/$defs/sha256"},
+        "stage": {"const": "stage-a2-chklib-reference-analysis"},
+        "scope_note": {"$ref": "#/$defs/text"},
+        "evidence": {"$ref": "#/$defs/evidence"},
+        "va_mapping_finding": {
+          "type": "object", "additionalProperties": false,
+          "required": ["rule", "reason_previous_scan_missed", "zr200_v2_window_origin_va"],
+          "properties": {
+            "rule": {"$ref": "#/$defs/text"},
+            "reason_previous_scan_missed": {"$ref": "#/$defs/text"},
+            "zr200_v2_window_origin_va": {"type": "string", "pattern": "^0x[0-9a-f]{1,16}$"}
+          }
+        },
+        "shared_data_block": {
+          "type": "object", "additionalProperties": false,
+          "required": ["seed_bytes", "seed_sha256", "table_a_bytes", "table_a_rel_to_seed",
+                       "table_a_sha256", "table_b_bytes", "table_b_rel_to_seed",
+                       "table_b_sha256", "z8_and_z9_tables_byte_identical"],
+          "properties": {
+            "seed_bytes": {"const": 8},
+            "seed_sha256": {"$ref": "#/$defs/sha256"},
+            "table_a_bytes": {"const": 256},
+            "table_a_rel_to_seed": {"type": "integer"},
+            "table_a_sha256": {"$ref": "#/$defs/sha256"},
+            "table_b_bytes": {"const": 256},
+            "table_b_rel_to_seed": {"type": "integer"},
+            "table_b_sha256": {"$ref": "#/$defs/sha256"},
+            "z8_and_z9_tables_byte_identical": {"type": "boolean"}
+          }
+        },
+        "derivation_algorithm": {
+          "type": "object", "additionalProperties": false,
+          "required": ["index_a_rule", "index_b_rule", "lcg_keystream_rule"],
+          "properties": {
+            "index_a_rule": {"$ref": "#/$defs/text"},
+            "index_b_rule": {"$ref": "#/$defs/text"},
+            "lcg_keystream_rule": {"$ref": "#/$defs/text"}
+          }
+        },
+        "verified_legacy_models": {
+          "type": "array", "minItems": 2,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["model", "eg_filename", "eg_sha256", "caller_va", "transform_va",
+                         "seed_file_offset", "table_a_va", "table_b_va", "flags", "model_id",
+                         "model_str", "index_a", "index_b", "derived_a", "derived_b",
+                         "verified_against_outer_sha1"],
+            "properties": {
+              "model": {"$ref": "#/$defs/text"},
+              "eg_filename": {"type": "string", "pattern": "^[A-Za-z0-9_]+\\.bi$"},
+              "eg_sha256": {"$ref": "#/$defs/sha256"},
+              "caller_va": {"type": "string", "pattern": "^0x[0-9a-f]{1,16}$"},
+              "transform_va": {"type": "string", "pattern": "^0x[0-9a-f]{1,16}$"},
+              "seed_file_offset": {"type": "string", "pattern": "^0x[0-9a-f]{1,16}$"},
+              "table_a_va": {"type": "string", "pattern": "^0x[0-9a-f]{1,16}$"},
+              "table_b_va": {"type": "string", "pattern": "^0x[0-9a-f]{1,16}$"},
+              "flags": {"type": "string", "pattern": "^0x[0-9a-f]{1,16}$"},
+              "model_id": {"type": "string", "pattern": "^0x[0-9a-f]{1,8}$"},
+              "model_str": {"type": "string", "minLength": 1, "maxLength": 16},
+              "index_a": {"type": "integer", "minimum": 0, "maximum": 255},
+              "index_b": {"type": "integer", "minimum": 0, "maximum": 255},
+              "derived_a": {"type": "integer", "minimum": 0, "maximum": 255},
+              "derived_b": {"type": "integer", "minimum": 0, "maximum": 255},
+              "verified_against_outer_sha1": {"type": "boolean"}
+            }
+          }
+        },
+        "zr200_status": {
+          "type": "object", "additionalProperties": false,
+          "required": ["status", "candidate_a_by_model_str", "note"],
+          "properties": {
+            "status": {"const": "hypothesis"},
+            "candidate_a_by_model_str": {
+              "type": "object",
+              "additionalProperties": {"type": "integer", "minimum": 0, "maximum": 255}
+            },
+            "note": {"$ref": "#/$defs/text"}
+          }
+        }
+      }
+    },
     "zr200-mainos-errata.json": {
       "type": "object", "additionalProperties": false,
       "required": ["schema_version", "container_sha256", "deprecated_artifact", "v2_artifacts",
@@ -297,6 +386,10 @@
     "zr200-digest-suffix.json": {
       "type": "object", "required": ["schema_version", "stage", "summary"],
       "x-snapshot-sha256": "a5e973043b8f2a4b2023674f9ac0150dd22ade88dd6ef30033d3447124fc939f"
+    },
+    "zr200-fenestra-r3-analysis.json": {
+      "type": "object", "required": ["schema_version", "stage", "source", "core_binary"],
+      "x-snapshot-sha256": "b8a2980b841a50e7f7d57bb022e314aac0856b6993c6d3f45a387b73ee5db2da"
     },
     "input.json": {
       "type": "object",
