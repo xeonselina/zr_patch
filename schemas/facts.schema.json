@@ -1,0 +1,584 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Nikon ZR C 2.00 — facts indexed by filename",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["input.json", "memory-map.json", "symbols.json", "caves.json", "unknowns.json",
+               "zr200-directory.json", "zr200-donors.json", "zr200-keystream-map.json",
+               "zr200-peer-directories.json", "zr200-digest-suffix.json", "zr200-symbols-seed.json",
+               "zr200-stage-b-evidence.json", "zr200-linux-reference.json", "zr200-dtb-reference.json",
+               "zr200-mainos-errata.json", "zr200-crc16-spec.json"],
+  "properties": {
+    "zr200-mainos-errata.json": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "container_sha256", "deprecated_artifact", "v2_artifacts",
+                   "adjudication_4mb", "full_window_v2", "first_64kb_disasm", "evidence"],
+      "properties": {
+        "schema_version": {"const": 1},
+        "container_sha256": {"$ref": "#/$defs/sha256"},
+        "evidence": {"$ref": "#/$defs/evidence"},
+        "deprecated_artifact": {
+          "type": "object", "additionalProperties": false,
+          "required": ["filename", "size_bytes", "sha256", "status", "root_cause"],
+          "properties": {
+            "filename": {"const": "zr200_mainos_full.bin"},
+            "size_bytes": {"type": "integer", "minimum": 1},
+            "sha256": {"$ref": "#/$defs/sha256"},
+            "status": {"const": "deprecated_do_not_cite_as_evidence"},
+            "root_cause": {"$ref": "#/$defs/text"}
+          }
+        },
+        "v2_artifacts": {
+          "type": "object",
+          "required": ["zr200_mainos_full_v2.bin", "zr200_mainos_conf_v2.npy",
+                       "zr200_mainos_full_v2_stats.json", "zr200_mainos_prefix_4mb_adjudicated.bin"],
+          "maxProperties": 4,
+          "additionalProperties": {
+            "type": "object", "additionalProperties": false, "required": ["size_bytes", "sha256"],
+            "properties": {"size_bytes": {"$ref": "#/$defs/count"}, "sha256": {"$ref": "#/$defs/sha256"}}
+          }
+        },
+        "adjudication_4mb": {
+          "type": "object", "additionalProperties": false,
+          "required": ["window_bytes", "unknown_bytes", "provisional_bytes", "confirmed_bytes",
+                       "ambiguous_tie22_bytes", "prefix_4mb_vs_deprecated_full_diffs",
+                       "nontie_diffs_prefix_4mb_correct", "nontie_diffs_deprecated_full_correct",
+                       "nontie_diffs_neither_correct", "diffs_on_tie22_positions",
+                       "nontie_mismatches_full_v2_vs_prefix_4mb", "exact_matches_full_v2_vs_adjudicated"],
+          "properties": {
+            "window_bytes": {"type": "integer", "minimum": 1},
+            "unknown_bytes": {"$ref": "#/$defs/count"},
+            "provisional_bytes": {"$ref": "#/$defs/count"},
+            "confirmed_bytes": {"$ref": "#/$defs/count"},
+            "ambiguous_tie22_bytes": {"$ref": "#/$defs/count"},
+            "prefix_4mb_vs_deprecated_full_diffs": {"$ref": "#/$defs/count"},
+            "nontie_diffs_prefix_4mb_correct": {"$ref": "#/$defs/count"},
+            "nontie_diffs_deprecated_full_correct": {"$ref": "#/$defs/count"},
+            "nontie_diffs_neither_correct": {"$ref": "#/$defs/count"},
+            "diffs_on_tie22_positions": {"$ref": "#/$defs/count"},
+            "nontie_mismatches_full_v2_vs_prefix_4mb": {"$ref": "#/$defs/count"},
+            "exact_matches_full_v2_vs_adjudicated": {"$ref": "#/$defs/count"}
+          }
+        },
+        "full_window_v2": {
+          "type": "object", "additionalProperties": false,
+          "required": ["window_start", "window_end_exclusive", "tail_bytes", "unknown_bytes",
+                       "provisional_bytes", "confirmed_bytes", "ambiguous_tie22_bytes",
+                       "confirmed_zr_zero_bytes", "confirmed_zr_nonzero_bytes",
+                       "diffs_vs_deprecated_full_total", "diffs_vs_deprecated_full_unknown",
+                       "diffs_vs_deprecated_full_provisional", "diffs_vs_deprecated_full_confirmed",
+                       "diffs_vs_deprecated_full_ambiguous", "nontie_lsb_diffs_vs_deprecated_full",
+                       "linear_decode_bytes", "adrp_add_pairs", "bl_clusters", "seed_count",
+                       "bl_targets", "unique_aligned_targets", "stack_setup_targets", "all_three_targets"],
+          "properties": {
+            "window_start": {"$ref": "#/$defs/count"},
+            "window_end_exclusive": {"$ref": "#/$defs/count"},
+            "tail_bytes": {"$ref": "#/$defs/count"},
+            "unknown_bytes": {"$ref": "#/$defs/count"},
+            "provisional_bytes": {"$ref": "#/$defs/count"},
+            "confirmed_bytes": {"$ref": "#/$defs/count"},
+            "ambiguous_tie22_bytes": {"$ref": "#/$defs/count"},
+            "confirmed_zr_zero_bytes": {"$ref": "#/$defs/count"},
+            "confirmed_zr_nonzero_bytes": {"$ref": "#/$defs/count"},
+            "diffs_vs_deprecated_full_total": {"$ref": "#/$defs/count"},
+            "diffs_vs_deprecated_full_unknown": {"$ref": "#/$defs/count"},
+            "diffs_vs_deprecated_full_provisional": {"$ref": "#/$defs/count"},
+            "diffs_vs_deprecated_full_confirmed": {"$ref": "#/$defs/count"},
+            "diffs_vs_deprecated_full_ambiguous": {"$ref": "#/$defs/count"},
+            "nontie_lsb_diffs_vs_deprecated_full": {"$ref": "#/$defs/count"},
+            "linear_decode_bytes": {"$ref": "#/$defs/count"},
+            "adrp_add_pairs": {"$ref": "#/$defs/count"},
+            "bl_clusters": {"$ref": "#/$defs/count"},
+            "seed_count": {"$ref": "#/$defs/count"},
+            "bl_targets": {"$ref": "#/$defs/count"},
+            "unique_aligned_targets": {"$ref": "#/$defs/count"},
+            "stack_setup_targets": {"$ref": "#/$defs/count"},
+            "all_three_targets": {"$ref": "#/$defs/count"}
+          }
+        },
+        "first_64kb_disasm": {
+          "type": "object", "additionalProperties": false,
+          "required": ["window_bytes", "byte_label_counts", "contiguous_valid_from_zero_insns",
+                       "contiguous_valid_from_zero_bytes", "first_stop_offset",
+                       "contiguous_confirmed_valid_from_zero_insns",
+                       "contiguous_confirmed_valid_from_zero_bytes", "aligned_confirmed_words",
+                       "confirmed_valid_insns", "confirmed_zero_words",
+                       "confirmed_invalid_words", "confirmed_trap_words"],
+          "properties": {
+            "window_bytes": {"const": 65536},
+            "byte_label_counts": {
+              "type": "object", "additionalProperties": false,
+              "required": ["unknown", "provisional", "confirmed", "ambiguous"],
+              "properties": {
+                "unknown": {"$ref": "#/$defs/count"}, "provisional": {"$ref": "#/$defs/count"},
+                "confirmed": {"$ref": "#/$defs/count"}, "ambiguous": {"$ref": "#/$defs/count"}
+              }
+            },
+            "contiguous_valid_from_zero_insns": {"$ref": "#/$defs/count"},
+            "contiguous_valid_from_zero_bytes": {"$ref": "#/$defs/count"},
+            "first_stop_offset": {"type": "string", "pattern": "^0x[0-9a-f]+$"},
+            "contiguous_confirmed_valid_from_zero_insns": {"$ref": "#/$defs/count"},
+            "contiguous_confirmed_valid_from_zero_bytes": {"$ref": "#/$defs/count"},
+            "aligned_confirmed_words": {"$ref": "#/$defs/count"},
+            "confirmed_valid_insns": {"$ref": "#/$defs/count"},
+            "confirmed_zero_words": {"$ref": "#/$defs/count"},
+            "confirmed_invalid_words": {"$ref": "#/$defs/count"},
+            "confirmed_trap_words": {"$ref": "#/$defs/count"}
+          }
+        }
+      }
+    },
+    "zr200-crc16-spec.json": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "container_sha256", "crc16_spec", "modern_layout_note",
+                   "legacy_verification", "zr200_section_readiness", "evidence"],
+      "properties": {
+        "schema_version": {"const": 1},
+        "container_sha256": {"$ref": "#/$defs/sha256"},
+        "modern_layout_note": {"$ref": "#/$defs/text"},
+        "evidence": {"$ref": "#/$defs/evidence"},
+        "crc16_spec": {
+          "type": "object", "additionalProperties": false,
+          "required": ["algorithm", "polynomial", "initial_value", "final_xor",
+                       "reflect_in", "reflect_out", "stored_byte_order",
+                       "module_coverage", "legacy_package_coverage"],
+          "properties": {
+            "algorithm": {"const": "CRC-16/XMODEM"},
+            "polynomial": {"const": "0x1021"},
+            "initial_value": {"const": "0x0000"},
+            "final_xor": {"const": "0x0000"},
+            "reflect_in": {"const": false},
+            "reflect_out": {"const": false},
+            "stored_byte_order": {"const": "big"},
+            "module_coverage": {"$ref": "#/$defs/text"},
+            "legacy_package_coverage": {"$ref": "#/$defs/text"}
+          }
+        },
+        "legacy_verification": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["filename", "size_bytes", "sha256", "module_count",
+                         "all_module_crcs_valid", "package_crc16", "package_crc_valid", "modules"],
+            "properties": {
+              "filename": {"type": "string", "pattern": "^[A-Za-z0-9_]+\\.dec$"},
+              "size_bytes": {"type": "integer", "minimum": 1},
+              "sha256": {"$ref": "#/$defs/sha256"},
+              "module_count": {"type": "integer", "minimum": 1},
+              "all_module_crcs_valid": {"const": true},
+              "package_crc16": {"type": "string", "pattern": "^[0-9a-f]{4}$"},
+              "package_crc_valid": {"const": true},
+              "modules": {
+                "type": "array", "minItems": 1,
+                "items": {
+                  "type": "object", "additionalProperties": false,
+                  "required": ["name", "body_offset", "size_bytes", "crc16", "valid"],
+                  "properties": {
+                    "name": {"type": "string", "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,15}$"},
+                    "body_offset": {"type": "integer", "minimum": 80},
+                    "size_bytes": {"type": "integer", "minimum": 3},
+                    "crc16": {"type": "string", "pattern": "^[0-9a-f]{4}$"},
+                    "valid": {"const": true}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zr200_section_readiness": {
+          "type": "array", "minItems": 5, "maxItems": 5,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["index", "name", "file_offset", "size_bytes", "expected_payload_bytes",
+                         "alignment_padding_after_bytes", "recovery_status", "crc16_status"],
+            "properties": {
+              "index": {"type": "integer", "minimum": 0, "maximum": 4},
+              "name": {"type": "string", "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,15}$"},
+              "file_offset": {"type": "integer", "minimum": 608},
+              "size_bytes": {"type": "integer", "minimum": 3},
+              "expected_payload_bytes": {"type": "integer", "minimum": 1},
+              "alignment_padding_after_bytes": {"type": "integer", "minimum": 0, "maximum": 15},
+              "recovery_status": {"enum": ["incomplete", "complete"]},
+              "crc16_status": {"enum": ["not_run_incomplete_section", "valid", "invalid"]}
+            }
+          }
+        }
+      }
+    },
+    "zr200-dtb-reference.json": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "container_sha256", "linux_source_sha256", "hypothesis_sha256",
+                   "builds", "slots", "community_c111_source_sha256", "community_c111_build", "evidence"],
+      "properties": {
+        "schema_version": {"const": 1},
+        "container_sha256": {"$ref": "#/$defs/sha256"},
+        "linux_source_sha256": {"$ref": "#/$defs/sha256"},
+        "hypothesis_sha256": {"$ref": "#/$defs/sha256"},
+        "community_c111_source_sha256": {"const": "87c2a9cbfc065628a9323a494f6502f3facaa4eb9308f087dc39ea220dfb2cbb"},
+        "community_c111_build": {"$ref": "#/$defs/dtb"},
+        "evidence": {"$ref": "#/$defs/evidence"},
+        "builds": {
+          "type": "object", "required": ["nikon-xxx.dts", "nikon-xxx_pt0.dts", "nikon-xxx_pt1.dts"],
+          "maxProperties": 3,
+          "additionalProperties": {
+            "type": "object", "additionalProperties": false, "required": ["source_sha256", "both", "epapr"],
+            "properties": {
+              "source_sha256": {"$ref": "#/$defs/sha256"},
+              "both": {"$ref": "#/$defs/dtb"}, "epapr": {"$ref": "#/$defs/dtb"}
+            }
+          }
+        },
+        "slots": {
+          "type": "array", "minItems": 2, "maxItems": 2,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["id", "status", "size_match", "start_sector", "sector_count", "byte_size"],
+            "properties": {
+              "id": {"enum": ["dtb1", "dtb2"]}, "status": {"const": "hypothesis"},
+              "size_match": {"enum": ["nikon-xxx.dts", "nikon-xxx_pt0.dts", "nikon-xxx_pt1.dts"]},
+              "start_sector": {"type": "integer", "minimum": 1},
+              "sector_count": {"type": "integer", "minimum": 1},
+              "byte_size": {"type": "integer", "minimum": 56}
+            }
+          }
+        }
+      }
+    },
+    "zr200-linux-reference.json": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "container_sha256", "archive_sha256", "linux_source_sha256",
+                   "ca_source_sha256", "rootfs_sample_sha256", "dev_sample_sha256",
+                   "default_nodes_matched", "ca_bundle", "evidence"],
+      "properties": {
+        "schema_version": {"const": 1},
+        "container_sha256": {"$ref": "#/$defs/sha256"},
+        "archive_sha256": {"const": "876ec9b7baf279fabf2e2fbd9f1d6bdb53da250e096949703d5d1c94973f518d"},
+        "linux_source_sha256": {"const": "b52b42cebe93f154ddc080aa1be3bae519c45c6537286f8c60f0f2bd0d0785e4"},
+        "ca_source_sha256": {"const": "23f6535589ce58a3f08d2f28256b0df5eef965372f557b17c87bb6268127e67f"},
+        "rootfs_sample_sha256": {"$ref": "#/$defs/sha256"},
+        "dev_sample_sha256": {"$ref": "#/$defs/sha256"},
+        "default_nodes_matched": {"type": "integer", "minimum": 1},
+        "evidence": {"$ref": "#/$defs/evidence"},
+        "ca_bundle": {
+          "type": "object", "additionalProperties": false,
+          "required": ["reference_sha256", "reference_bytes", "reference_certificates", "declared_bytes",
+                       "payload_start", "common_prefix_bytes", "common_prefix_sha256",
+                       "complete_prefix_certificates", "unmatched_suffix_bytes"],
+          "properties": {
+            "reference_sha256": {"$ref": "#/$defs/sha256"},
+            "reference_bytes": {"type": "integer", "minimum": 1},
+            "reference_certificates": {"type": "integer", "minimum": 1},
+            "declared_bytes": {"type": "integer", "minimum": 1},
+            "payload_start": {"$ref": "#/$defs/count"},
+            "common_prefix_bytes": {"type": "integer", "minimum": 1},
+            "common_prefix_sha256": {"$ref": "#/$defs/sha256"},
+            "complete_prefix_certificates": {"type": "integer", "minimum": 1},
+            "unmatched_suffix_bytes": {"$ref": "#/$defs/count"}
+          }
+        }
+      }
+    },
+    "zr200-directory.json": {
+      "type": "object", "required": ["target", "sections", "section_count", "header_length"],
+      "x-snapshot-sha256": "28cafa658ea45247f019116f366d6e2e458184f8cc988d13bc20147ca91e6f44"
+    },
+    "zr200-donors.json": {
+      "type": "object", "required": ["files"],
+      "x-snapshot-sha256": "4ea582eb7ad5cc0ff34748997d0967313fc3600116a0aa884daf584a043475e8"
+    },
+    "zr200-keystream-map.json": {
+      "type": "object", "required": ["target", "recovered_regions", "donors_added", "open_items"],
+      "x-snapshot-sha256": "ee6524a23fb1078d62df71ae1dceb2ce9b8730da60e688a12746b3de069f0932"
+    },
+    "zr200-peer-directories.json": {
+      "type": "object", "required": ["ZR__0200.bin"],
+      "x-snapshot-sha256": "123f6dcc03147c615344eb156adf503a086031f57b3a6a326dc3afa2a194ad86"
+    },
+    "zr200-digest-suffix.json": {
+      "type": "object", "required": ["schema_version", "stage", "summary"],
+      "x-snapshot-sha256": "a5e973043b8f2a4b2023674f9ac0150dd22ade88dd6ef30033d3447124fc939f"
+    },
+    "input.json": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "model", "version", "filename", "size_bytes", "sha256", "evidence"],
+      "properties": {
+        "schema_version": {"const": 1},
+        "model": {"const": "Nikon ZR"},
+        "version": {"const": "C 2.00"},
+        "filename": {"const": "ZR__0200.bin"},
+        "size_bytes": {"const": 118069856},
+        "sha256": {"const": "3a0fc6a5d1de5db10075e12e9754a83717fb63457897d5c6d1f9a74db4612c50"},
+        "evidence": {"$ref": "#/$defs/evidence"}
+      }
+    },
+    "memory-map.json": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "regions", "outer_repack_mode", "container_sha256",
+                   "plaintext_directory_header_visible", "aligned_row_pairs_tested",
+                   "constant_xor_row_pairs", "directory"],
+      "properties": {
+        "schema_version": {"const": 1},
+        "outer_repack_mode": {"const": "emulator_only"},
+        "container_sha256": {"$ref": "#/$defs/sha256"},
+        "plaintext_directory_header_visible": {"type": "boolean"},
+        "aligned_row_pairs_tested": {"type": "integer", "minimum": 0},
+        "constant_xor_row_pairs": {"type": "integer", "minimum": 0},
+        "directory": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/directory"}]},
+        "regions": {"type": "array", "items": {"$ref": "#/$defs/range"}}
+      }
+    },
+    "symbols.json": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "symbols", "scan_status", "main_sha256"],
+      "properties": {
+        "schema_version": {"const": 1},
+        "scan_status": {"$ref": "#/$defs/scan_status"},
+        "main_sha256": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/sha256"}]},
+        "symbols": {"type": "array", "items": {"$ref": "#/$defs/symbol"}}
+      }
+    },
+    "caves.json": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "caves", "scan_status", "main_sha256"],
+      "properties": {
+        "schema_version": {"const": 1},
+        "scan_status": {"$ref": "#/$defs/scan_status"},
+        "main_sha256": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/sha256"}]},
+        "caves": {"type": "array", "items": {"$ref": "#/$defs/range"}}
+      }
+    },
+    "unknowns.json": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "unknowns"],
+      "properties": {
+        "schema_version": {"const": 1},
+        "unknowns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "question", "next_step"],
+            "properties": {
+              "id": {"$ref": "#/$defs/id"},
+              "question": {"$ref": "#/$defs/text"},
+              "next_step": {"$ref": "#/$defs/text"}
+            }
+          }
+        }
+      }
+    },
+    "zr200-stage-b-evidence.json": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "container_sha256", "seed_sha256", "evidence", "main", "cpio", "layout"],
+      "properties": {
+        "schema_version": {"const": 1},
+        "container_sha256": {"$ref": "#/$defs/sha256"},
+        "seed_sha256": {"$ref": "#/$defs/sha256"},
+        "evidence": {"$ref": "#/$defs/evidence"},
+        "main": {
+          "type": "object", "additionalProperties": false,
+          "required": ["prefix_unknown_conflicts", "prefix_provisional_conflicts", "prefix_label2_conflicts",
+                       "prefix_lsb_conflicts", "checked_anchors", "bl_targets", "claimed_calls", "raw_bl_encodings",
+                       "exact_count_targets", "unique_aligned_targets", "stack_setup_targets", "all_three_targets"],
+          "properties": {
+            "prefix_unknown_conflicts": {"$ref": "#/$defs/count"},
+            "prefix_provisional_conflicts": {"$ref": "#/$defs/count"},
+            "prefix_label2_conflicts": {"$ref": "#/$defs/count"},
+            "prefix_lsb_conflicts": {"$ref": "#/$defs/count"},
+            "checked_anchors": {"$ref": "#/$defs/count"},
+            "bl_targets": {"$ref": "#/$defs/count"},
+            "claimed_calls": {"$ref": "#/$defs/count"},
+            "raw_bl_encodings": {"$ref": "#/$defs/count"},
+            "exact_count_targets": {"$ref": "#/$defs/count"},
+            "unique_aligned_targets": {"$ref": "#/$defs/count"},
+            "stack_setup_targets": {"$ref": "#/$defs/count"},
+            "all_three_targets": {"$ref": "#/$defs/count"}
+          }
+        },
+        "cpio": {
+          "type": "object", "additionalProperties": false,
+          "required": ["strict_entries", "strict_end_exclusive", "detached_runs"],
+          "properties": {
+            "strict_entries": {"$ref": "#/$defs/count"},
+            "strict_end_exclusive": {"$ref": "#/$defs/count"},
+            "detached_runs": {
+              "type": "array", "items": {
+                "type": "object", "additionalProperties": false,
+                "required": ["start", "end_exclusive", "entries"],
+                "properties": {
+                  "start": {"$ref": "#/$defs/count"}, "end_exclusive": {"$ref": "#/$defs/count"},
+                  "entries": {"type": "integer", "minimum": 2}
+                }
+              }
+            }
+          }
+        },
+        "layout": {
+          "type": "object", "additionalProperties": false,
+          "required": ["gzip_sector", "offset_in_sector", "reported_gzip_end_exclusive", "crosses_proposed_boundary"],
+          "properties": {
+            "gzip_sector": {"$ref": "#/$defs/count"},
+            "offset_in_sector": {"type": "integer", "minimum": 0, "maximum": 2047},
+            "reported_gzip_end_exclusive": {"$ref": "#/$defs/count"},
+            "crosses_proposed_boundary": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "zr200-symbols-seed.json": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "container_sha256", "artifacts", "sec2", "sec4", "symbols"],
+      "properties": {
+        "schema_version": {"const": 1},
+        "container_sha256": {"$ref": "#/$defs/sha256"},
+        "artifacts": {
+          "type": "object",
+          "required": ["zr200_mainos_conf.npy", "zr200_mainos_full.bin", "zr200_rootfs_prefix.cpio",
+                       "zr200_mainos_prefix_4mb.bin", "zr200_mainos_prefix_stats.json",
+                       "zr200_cpio_plain.bin", "zr200_nisi_hypothesis.json", "zr200_rootfs_inventory.json",
+                       "z8_0312_eg.bi", "z9_0533_eg.bi"],
+          "propertyNames": {"pattern": "^[A-Za-z0-9_]+\\.(bin|bi|json|cpio|npy)(?![\\s\\S])"},
+          "additionalProperties": {
+            "type": "object", "additionalProperties": false, "required": ["size_bytes", "sha256"],
+            "properties": {"size_bytes": {"$ref": "#/$defs/count"}, "sha256": {"$ref": "#/$defs/sha256"}}
+          }
+        },
+        "sec2": {
+          "type": "object", "additionalProperties": false,
+          "required": ["window_start", "window_end_exclusive", "tail_bytes", "unknown_bytes",
+                       "provisional_bytes", "label2_zero_bytes", "label2_nonzero_bytes",
+                       "prefix_disagreements", "label2_disagreements",
+                       "linear_decode_bytes", "adrp_add_pairs", "bl_clusters"],
+          "properties": {
+            "window_start": {"$ref": "#/$defs/count"}, "window_end_exclusive": {"$ref": "#/$defs/count"},
+            "tail_bytes": {"$ref": "#/$defs/count"}, "unknown_bytes": {"$ref": "#/$defs/count"},
+            "provisional_bytes": {"$ref": "#/$defs/count"}, "label2_zero_bytes": {"$ref": "#/$defs/count"},
+            "label2_nonzero_bytes": {"$ref": "#/$defs/count"}, "linear_decode_bytes": {"$ref": "#/$defs/count"},
+            "prefix_disagreements": {"$ref": "#/$defs/count"}, "label2_disagreements": {"$ref": "#/$defs/count"},
+            "adrp_add_pairs": {"$ref": "#/$defs/count"}, "bl_clusters": {"$ref": "#/$defs/count"}
+          }
+        },
+        "sec4": {
+          "type": "object", "additionalProperties": false,
+          "required": ["gzip_relative", "rootfs_hypothesis_relative", "gzip_minus_rootfs", "rootfs_cpio", "dev_cpio"],
+          "properties": {
+            "gzip_relative": {"$ref": "#/$defs/count"}, "rootfs_hypothesis_relative": {"$ref": "#/$defs/count"},
+            "gzip_minus_rootfs": {"type": "integer"},
+            "rootfs_cpio": {"$ref": "#/$defs/cpio"}, "dev_cpio": {"$ref": "#/$defs/cpio"}
+          }
+        },
+        "symbols": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/symbol", "required": ["address_space", "size_bytes"],
+            "properties": {"status": {"const": "hypothesis"}, "address_space": {"const": "container_file"},
+                           "id": {"pattern": "^(bl_[0-9]+|ascii|version)_[0-9a-f]+$"}}
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "dtb": {
+      "type": "object", "additionalProperties": false,
+      "required": ["sha256", "size_bytes", "warnings"],
+      "properties": {
+        "sha256": {"$ref": "#/$defs/sha256"}, "size_bytes": {"type": "integer", "minimum": 56},
+        "warnings": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}
+      }
+    },
+    "count": {"type": "integer", "minimum": 0},
+    "cpio": {
+      "type": "object", "additionalProperties": false,
+      "required": ["complete_entries", "parsed_bytes", "unparsed_bytes", "trailer_seen", "truncated_entry"],
+      "properties": {
+        "complete_entries": {"type": "integer", "minimum": 1},
+        "parsed_bytes": {"$ref": "#/$defs/count"}, "unparsed_bytes": {"$ref": "#/$defs/count"},
+        "trailer_seen": {"type": "boolean"}, "truncated_entry": {"type": "boolean"}
+      }
+    },
+    "sha256": {"type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[0-9a-f]+$"},
+    "scan_status": {"enum": ["blocked_no_verified_main", "completed"]},
+    "directory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "body_sha256", "main_module_sha256", "main_payload_sha256", "modules"],
+      "properties": {
+        "source": {"enum": ["external_plaintext", "stock_body"]},
+        "body_sha256": {"$ref": "#/$defs/sha256"},
+        "main_module_sha256": {"$ref": "#/$defs/sha256"},
+        "main_payload_sha256": {"$ref": "#/$defs/sha256"},
+        "modules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "body_offset", "size_bytes", "crc16", "sha256"],
+            "properties": {
+              "name": {"type": "string", "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,15}(?![\\s\\S])"},
+              "body_offset": {"type": "integer", "minimum": 80},
+              "size_bytes": {"type": "integer", "minimum": 3},
+              "crc16": {"type": "string", "pattern": "^[0-9a-f]{4}(?![\\s\\S])"},
+              "sha256": {"$ref": "#/$defs/sha256"}
+            }
+          }
+        }
+      }
+    },
+    "id": {"type": "string", "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*(?![\\s\\S])", "maxLength": 128},
+    "text": {"type": "string", "pattern": "\\S", "maxLength": 1024},
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "minProperties": 1,
+        "maxProperties": 1,
+        "properties": {
+          "rea_evidence_id": {"$ref": "#/$defs/text"},
+          "command": {"$ref": "#/$defs/text"},
+          "qemu_command": {"$ref": "#/$defs/text"}
+        }
+      }
+    },
+    "fact": {
+      "type": "object",
+      "required": ["id", "address", "status", "evidence"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "address": {"type": "string", "pattern": "^0x[0-9a-f]{1,16}(?![\\s\\S])"},
+        "address_space": {"enum": ["container_file", "main_file"]},
+        "status": {"enum": ["hypothesis", "static_verified", "qemu_verified"]},
+        "evidence": {"$ref": "#/$defs/evidence"}
+      },
+      "if": {"properties": {"status": {"const": "qemu_verified"}}},
+      "then": {"properties": {"evidence": {"contains": {"required": ["qemu_command"]}}}}
+    },
+    "range": {
+      "$ref": "#/$defs/fact",
+      "unevaluatedProperties": false,
+      "required": ["size_bytes"],
+      "properties": {
+        "size_bytes": {"type": "integer", "minimum": 1},
+        "anchor_bytes_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "symbol": {
+      "$ref": "#/$defs/fact",
+      "unevaluatedProperties": false,
+      "required": ["anchor_bytes_sha256"],
+      "properties": {
+        "size_bytes": {"type": "integer", "minimum": 1},
+        "anchor_bytes_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    }
+  }
+}

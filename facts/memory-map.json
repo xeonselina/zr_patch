@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "outer_repack_mode": "emulator_only",
+  "container_sha256": "3a0fc6a5d1de5db10075e12e9754a83717fb63457897d5c6d1f9a74db4612c50",
+  "plaintext_directory_header_visible": false,
+  "aligned_row_pairs_tested": 461206,
+  "constant_xor_row_pairs": 0,
+  "regions": [
+    {
+      "id": "outer_header",
+      "address": "0x0",
+      "address_space": "container_file",
+      "size_bytes": 608,
+      "status": "static_verified",
+      "anchor_bytes_sha256": "afd17786b7feda8d3b881724a08a3e223a65b9860b310222f482449576095e9c",
+      "evidence": [
+        {
+          "command": "python patch.py --check-envelope"
+        }
+      ]
+    },
+    {
+      "id": "space_label",
+      "address": "0x260",
+      "address_space": "container_file",
+      "size_bytes": 32,
+      "status": "static_verified",
+      "anchor_bytes_sha256": "85e7eac2862f1cbd85bc18769c75172c3fdcd899ab468b9e973d59ec620d9991",
+      "evidence": [
+        {
+          "command": "python patch.py --check-envelope"
+        }
+      ]
+    },
+    {
+      "id": "body_after_label",
+      "address": "0x280",
+      "address_space": "container_file",
+      "size_bytes": 118069216,
+      "status": "static_verified",
+      "anchor_bytes_sha256": "09cceba761c48d8fef14b00f162a1a48b4116b1b61ad1925656d8bfcdf159468",
+      "evidence": [
+        {
+          "command": "python patch.py --check-envelope"
+        }
+      ]
+    },
+    {
+      "id": "sec0",
+      "address_space": "container_file",
+      "address": "0x330",
+      "size_bytes": 524290,
+      "status": "hypothesis",
+      "anchor_bytes_sha256": "b9c5d635f4e87c52af7e6d309f2a4252edcba1f2d9c5401575dcd6859aebc734",
+      "evidence": [
+        {
+          "command": "python tools/scan_base.py --check"
+        }
+      ]
+    },
+    {
+      "id": "sec1",
+      "address_space": "container_file",
+      "address": "0x80340",
+      "size_bytes": 261122,
+      "status": "hypothesis",
+      "anchor_bytes_sha256": "44e4770fada20d0e1294993695a4e74df1da197539f9cd2da5b349e2c2865627",
+      "evidence": [
+        {
+          "command": "python tools/scan_base.py --check"
+        }
+      ]
+    },
+    {
+      "id": "sec2",
+      "address_space": "container_file",
+      "address": "0xbff50",
+      "size_bytes": 89067223,
+      "status": "hypothesis",
+      "anchor_bytes_sha256": "7b07942d81e6508a91b1a2001f23aef2b9e964cb334df6f90e9f27be41109e82",
+      "evidence": [
+        {
+          "command": "python tools/scan_base.py --check"
+        }
+      ]
+    },
+    {
+      "id": "sec3",
+      "address_space": "container_file",
+      "address": "0x55b0e30",
+      "size_bytes": 838664,
+      "status": "hypothesis",
+      "anchor_bytes_sha256": "961b53680f6616467fff199ca83670d8922ade832d04ea1b6695f718d7ea2f68",
+      "evidence": [
+        {
+          "command": "python tools/scan_base.py --check"
+        }
+      ]
+    },
+    {
+      "id": "sec4",
+      "address_space": "container_file",
+      "address": "0x567da40",
+      "size_bytes": 27377666,
+      "status": "hypothesis",
+      "anchor_bytes_sha256": "2639c3ec228059faf911b6a1718e232fde14aae6ff457418228ec0e748c6a101",
+      "evidence": [
+        {
+          "command": "python tools/scan_base.py --check"
+        }
+      ]
+    }
+  ],
+  "directory": null
+}

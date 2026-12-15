@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "container_sha256": "3a0fc6a5d1de5db10075e12e9754a83717fb63457897d5c6d1f9a74db4612c50",
+  "seed_sha256": "954db358a8ba4d2f37292b1fd8b95bca9b916c64ab735b37bb53035fcc4739ac",
+  "evidence": [
+    {
+      "command": "python tools/zr200_stage_b.py --check"
+    }
+  ],
+  "main": {
+    "prefix_unknown_conflicts": 0,
+    "prefix_provisional_conflicts": 321471,
+    "prefix_label2_conflicts": 44456,
+    "prefix_lsb_conflicts": 0,
+    "checked_anchors": 1220,
+    "bl_targets": 1024,
+    "claimed_calls": 46086,
+    "raw_bl_encodings": 46093,
+    "exact_count_targets": 1019,
+    "unique_aligned_targets": 579,
+    "stack_setup_targets": 605,
+    "all_three_targets": 293
+  },
+  "cpio": {
+    "strict_entries": 8,
+    "strict_end_exclusive": 11992,
+    "detached_runs": [
+      {
+        "start": 212756,
+        "end_exclusive": 213392,
+        "entries": 3
+      }
+    ]
+  },
+  "layout": {
+    "gzip_sector": 2765,
+    "offset_in_sector": 1691,
+    "reported_gzip_end_exclusive": 5789074,
+    "crosses_proposed_boundary": true
+  }
+}

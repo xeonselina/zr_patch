@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "container_sha256": "3a0fc6a5d1de5db10075e12e9754a83717fb63457897d5c6d1f9a74db4612c50",
+  "archive_sha256": "876ec9b7baf279fabf2e2fbd9f1d6bdb53da250e096949703d5d1c94973f518d",
+  "linux_source_sha256": "b52b42cebe93f154ddc080aa1be3bae519c45c6537286f8c60f0f2bd0d0785e4",
+  "ca_source_sha256": "23f6535589ce58a3f08d2f28256b0df5eef965372f557b17c87bb6268127e67f",
+  "rootfs_sample_sha256": "af74559a38b40aedebdbf0795f486720dd471ebd42dc163de597fb2f63f3aae1",
+  "dev_sample_sha256": "7df386e2240f89fa9361e8b03d8dc31f22a1828a2cebba67d595a9ea6725fa48",
+  "default_nodes_matched": 3,
+  "ca_bundle": {
+    "reference_sha256": "bb1451b8335cd0ef0f8d6e515154c94d764f1ddd0b247f5e6199ae3b2deec930",
+    "reference_bytes": 200061,
+    "reference_certificates": 128,
+    "declared_bytes": 200061,
+    "payload_start": 12136,
+    "common_prefix_bytes": 108168,
+    "common_prefix_sha256": "15fcae0b7e64daab5bd6d940f767cbdbedfbdd852142375ffd09e3cde707ee8a",
+    "complete_prefix_certificates": 70,
+    "unmatched_suffix_bytes": 91893
+  },
+  "evidence": [
+    {
+      "command": "python tools/zr200_linux_reference.py --check"
+    }
+  ]
+}

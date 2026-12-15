@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "container_sha256": "3a0fc6a5d1de5db10075e12e9754a83717fb63457897d5c6d1f9a74db4612c50",
+  "crc16_spec": {
+    "algorithm": "CRC-16/XMODEM",
+    "polynomial": "0x1021",
+    "initial_value": "0x0000",
+    "final_xor": "0x0000",
+    "reflect_in": false,
+    "reflect_out": false,
+    "stored_byte_order": "big",
+    "module_coverage": "module[:-2] -> big-endian u16 at module[-2:]",
+    "legacy_package_coverage": "body[:-16] -> big-endian u16 at body[-16:-14], followed by 14 zero bytes"
+  },
+  "modern_layout_note": "ZR C 2.00 directory geometry aligns each section to 16 bytes, adding 0..15 inter-section padding bytes absent from legacy contiguous packages. Per-section CRC-16/XMODEM (section[:-2] -> BE16 section[-2:]) remains the standalone completeness criterion once any section is 100% recovered; CRC pass verifies integrity, not origin.",
+  "legacy_verification": [
+    {
+      "filename": "Z_8_0312.dec",
+      "size_bytes": 99051117,
+      "sha256": "0e0590051ac21b42533860f3c7bddd2da1d76e92e752d2163eed8d56c8cc41d4",
+      "module_count": 5,
+      "all_module_crcs_valid": true,
+      "package_crc16": "46de",
+      "package_crc_valid": true,
+      "modules": [
+        {
+          "name": "ex2070_030000.bi",
+          "body_offset": 208,
+          "size_bytes": 524290,
+          "crc16": "9b99",
+          "valid": true
+        },
+        {
+          "name": "_tpj01_0210.bin",
+          "body_offset": 524498,
+          "size_bytes": 57346,
+          "crc16": "8f0d",
+          "valid": true
+        },
+        {
+          "name": "eg2070_031200.bi",
+          "body_offset": 581844,
+          "size_bytes": 81807711,
+          "crc16": "12b4",
+          "valid": true
+        },
+        {
+          "name": "vr2070_010100.bi",
+          "body_offset": 82389555,
+          "size_bytes": 838664,
+          "crc16": "5bd4",
+          "valid": true
+        },
+        {
+          "name": "li2070_031200.bi",
+          "body_offset": 83228219,
+          "size_bytes": 15822850,
+          "crc16": "8262",
+          "valid": true
+        }
+      ]
+    },
+    {
+      "filename": "Z_9_0533.dec",
+      "size_bytes": 101846611,
+      "sha256": "7524fb2269a2802f6f602f8ff27890fe8daaedaeb71aecddf0897ea43be9a36b",
+      "module_count": 6,
+      "all_module_crcs_valid": true,
+      "package_crc16": "8adb",
+      "package_crc_valid": true,
+      "modules": [
+        {
+          "name": "ex1990_051000.bi",
+          "body_offset": 240,
+          "size_bytes": 524290,
+          "crc16": "f5d8",
+          "valid": true
+        },
+        {
+          "name": "_tpj01_0210.bin",
+          "body_offset": 524530,
+          "size_bytes": 57346,
+          "crc16": "8f0d",
+          "valid": true
+        },
+        {
+          "name": "eg1990_053300.bi",
+          "body_offset": 581876,
+          "size_bytes": 81823631,
+          "crc16": "dd7d",
+          "valid": true
+        },
+        {
+          "name": "vr1990_010200.bi",
+          "body_offset": 82405507,
+          "size_bytes": 838664,
+          "crc16": "8c7a",
+          "valid": true
+        },
+        {
+          "name": "_gst00_0017.bin",
+          "body_offset": 83244171,
+          "size_bytes": 661910,
+          "crc16": "f95f",
+          "valid": true
+        },
+        {
+          "name": "li1990_053300.bi",
+          "body_offset": 83906081,
+          "size_bytes": 17940482,
+          "crc16": "de52",
+          "valid": true
+        }
+      ]
+    }
+  ],
+  "zr200_section_readiness": [
+    {
+      "index": 0,
+      "name": "ex2210_010100.b",
+      "file_offset": 816,
+      "size_bytes": 524290,
+      "expected_payload_bytes": 524288,
+      "alignment_padding_after_bytes": 14,
+      "recovery_status": "incomplete",
+      "crc16_status": "not_run_incomplete_section"
+    },
+    {
+      "index": 1,
+      "name": "_tps00_1500.bin",
+      "file_offset": 525120,
+      "size_bytes": 261122,
+      "expected_payload_bytes": 261120,
+      "alignment_padding_after_bytes": 14,
+      "recovery_status": "incomplete",
+      "crc16_status": "not_run_incomplete_section"
+    },
+    {
+      "index": 2,
+      "name": "eg2210_0200i0.b",
+      "file_offset": 786256,
+      "size_bytes": 89067223,
+      "expected_payload_bytes": 89067221,
+      "alignment_padding_after_bytes": 9,
+      "recovery_status": "incomplete",
+      "crc16_status": "not_run_incomplete_section"
+    },
+    {
+      "index": 3,
+      "name": "vr2210_010000.b",
+      "file_offset": 89853488,
+      "size_bytes": 838664,
+      "expected_payload_bytes": 838662,
+      "alignment_padding_after_bytes": 8,
+      "recovery_status": "incomplete",
+      "crc16_status": "not_run_incomplete_section"
+    },
+    {
+      "index": 4,
+      "name": "li2210_0200i0.b",
+      "file_offset": 90692160,
+      "size_bytes": 27377666,
+      "expected_payload_bytes": 27377664,
+      "alignment_padding_after_bytes": 14,
+      "recovery_status": "incomplete",
+      "crc16_status": "not_run_incomplete_section"
+    }
+  ],
+  "evidence": [
+    {
+      "command": "python tools/zr200_errata_and_crc.py --check"
+    }
+  ]
+}

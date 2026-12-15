@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "container_sha256": "3a0fc6a5d1de5db10075e12e9754a83717fb63457897d5c6d1f9a74db4612c50",
+  "deprecated_artifact": {
+    "filename": "zr200_mainos_full.bin",
+    "size_bytes": 81603907,
+    "sha256": "9d9a9d6e3bc0a0fd8cfbcf967b21315b407d4ca3c335d4079934967dbf81bab4",
+    "status": "deprecated_do_not_cite_as_evidence",
+    "root_cause": "tools/zr200_mainos_full.py v1 computed keystream via modular subtraction ((top_val - ref) % 256) instead of bitwise XOR (top_val ^ ref), corrupting decrypted bytes wherever ref != 0 while leaving LSBs and ref == 0 identical."
+  },
+  "v2_artifacts": {
+    "zr200_mainos_full_v2.bin": {
+      "size_bytes": 81603907,
+      "sha256": "19013dec28b343561db821777e09bc5ac0e58abfb48dbffbe10a7c515f95d2c4"
+    },
+    "zr200_mainos_conf_v2.npy": {
+      "size_bytes": 81604035,
+      "sha256": "5d3b20e5534a938cd3c6f3a0d6dff6d87c653089b2f666eef589f0f607696ae5"
+    },
+    "zr200_mainos_full_v2_stats.json": {
+      "size_bytes": 320,
+      "sha256": "12858de35037cf0c06e726369e9cdbc1ca48f0cc06ab8904e40687fe2923a8f7"
+    },
+    "zr200_mainos_prefix_4mb_adjudicated.bin": {
+      "size_bytes": 4194304,
+      "sha256": "c092e31774d43c0773b548fa50bee2bb4f8f5096b33136e52f33df0da70e3a84"
+    }
+  },
+  "adjudication_4mb": {
+    "window_bytes": 4194304,
+    "unknown_bytes": 3198436,
+    "provisional_bytes": 443196,
+    "confirmed_bytes": 521972,
+    "ambiguous_tie22_bytes": 30700,
+    "prefix_4mb_vs_deprecated_full_diffs": 365927,
+    "nontie_diffs_prefix_4mb_correct": 345309,
+    "nontie_diffs_deprecated_full_correct": 0,
+    "nontie_diffs_neither_correct": 0,
+    "diffs_on_tie22_positions": 20618,
+    "nontie_mismatches_full_v2_vs_prefix_4mb": 0,
+    "exact_matches_full_v2_vs_adjudicated": 4194304
+  },
+  "full_window_v2": {
+    "window_start": 786288,
+    "window_end_exclusive": 82390195,
+    "tail_bytes": 7463284,
+    "unknown_bytes": 67624905,
+    "provisional_bytes": 2899384,
+    "confirmed_bytes": 10774039,
+    "ambiguous_tie22_bytes": 305579,
+    "confirmed_zr_zero_bytes": 4301780,
+    "confirmed_zr_nonzero_bytes": 6472259,
+    "diffs_vs_deprecated_full_total": 734129,
+    "diffs_vs_deprecated_full_unknown": 0,
+    "diffs_vs_deprecated_full_provisional": 436785,
+    "diffs_vs_deprecated_full_confirmed": 84225,
+    "diffs_vs_deprecated_full_ambiguous": 213119,
+    "nontie_lsb_diffs_vs_deprecated_full": 0,
+    "linear_decode_bytes": 5145388,
+    "adrp_add_pairs": 2,
+    "bl_clusters": 4695,
+    "seed_count": 1221,
+    "bl_targets": 1024,
+    "unique_aligned_targets": 579,
+    "stack_setup_targets": 605,
+    "all_three_targets": 293
+  },
+  "first_64kb_disasm": {
+    "window_bytes": 65536,
+    "byte_label_counts": {
+      "unknown": 0,
+      "provisional": 1249,
+      "confirmed": 64182,
+      "ambiguous": 105
+    },
+    "contiguous_valid_from_zero_insns": 229,
+    "contiguous_valid_from_zero_bytes": 916,
+    "first_stop_offset": "0x394",
+    "contiguous_confirmed_valid_from_zero_insns": 227,
+    "contiguous_confirmed_valid_from_zero_bytes": 908,
+    "aligned_confirmed_words": 15924,
+    "confirmed_valid_insns": 8991,
+    "confirmed_zero_words": 6687,
+    "confirmed_invalid_words": 150,
+    "confirmed_trap_words": 96
+  },
+  "evidence": [
+    {
+      "command": "python tools/zr200_errata_and_crc.py --check"
+    }
+  ]
+}

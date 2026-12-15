@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "unknowns": [
+    {
+      "id": "zr_directory_and_main",
+      "question": "历史目录给出五分区，容器偏移、长度、对齐及原包区间哈希已复核；原包无可直读目录。模块明文、各 CRC 和完整 MAIN 身份仍未验证。",
+      "next_step": "获取有授权且能追溯到当前包的 C 2.00 明文 body 或官方离线解析器。以 python patch.py --check 验证目录和全部 CRC；不得套用其他机型的地址或表。"
+    },
+    {
+      "id": "zr_c200_key_rotation",
+      "question": "历史笔记的 ROTATED=false 适用范围未独立验证。目录几何自洽不足以证明所有机型及版本共用相同参数。",
+      "next_step": "核对能关联到 facts/input.json 所列原包的厂商说明或版本参数标识。目录完整性单独验证。"
+    },
+    {
+      "id": "zr_outer_authentication",
+      "question": "608 字节外层头内的字段用途与认证机制未核实。emulator_only 是工程限制，不是对签名算法的鉴定。",
+      "next_step": "仅接受可公开核对的格式说明；不执行重签、重打包或验签绕过。"
+    },
+    {
+      "id": "zr_main_observations",
+      "question": "历史 confirmed_code 统计的是参考数据非零字节，并非 ZR 代码。现有窗口末端为 0x4e92cb3（不含），与旧地图不符。标签 2、连续解码与多处调用均不能独立证明代码身份，尾部仍缺 7463284 字节。",
+      "next_step": "用 python tools/zr200_stage_b.py --check 复核部分测绘。取得独立同版 MAIN 后核对每个候选锚点、代码可达性与加载映射，再更新正式符号表。"
+    },
+    {
+      "id": "zr_main_prefix_disagreement",
+      "question": "已定位旧版 zr200_mainos_full.bin 的根因：tools/zr200_mainos_full.py v1 用模 256 减法替代了按位 XOR，在 ref!=0 处破坏了明文。修复为 XOR 并将 2-2 平票标为 ambiguous(3) 排除后，zr200_mainos_full_v2.bin 与独立标量裁决在前 4 MiB 逐字节一致（4194304/4194304），与 prefix_4mb 在全部非平票位置零差异；但 v2 仍属共识派生产物，未完成完整 MAIN 身份与 CRC16 校验。",
+      "next_step": "旧 zr200_mainos_full.bin 已在 facts/zr200-mainos-errata.json 标为废弃。用 python tools/zr200_errata_and_crc.py --check 复核 v2 统计；待取得独立同版 MAIN 后核对全镜像 CRC16、符号边界与尾部 7463284 字节。"
+    },
+    {
+      "id": "zr_seed_quality",
+      "question": "1024 个 BL 候选中仅 579 个的 16 字节锚点在可观测的对齐窗口内唯一。293 个同时满足唯一、引用计数吻合和首条指令符合常见建栈形态，仍无函数身份、运行地址或可达性证据。",
+      "next_step": "用 python tools/zr200_stage_b.py --check 核对冻结观测。完整同版 MAIN 可用后，重新检查全镜像唯一性并独立核对函数边界和用途。"
+    },
+    {
+      "id": "zr_sec4_layout",
+      "question": "历史脚本的十六进制换算和扇区乘积均有误。gzip 记录位置 0x566e9b 是第 2765 扇区内偏移 1691，比假定 rootfs 第 2769 扇区起点早 6501 字节。报告的 gzip 前缀跨过假定分界，不能以该锚点确认 NISI 表或直接改用第 2765 扇区作分界。",
+      "next_step": "取得可溯源的 C 2.00 sec4 连续前 6 MiB；核对 NISI 实际条目、kernel 头与 gzip 所属范围。未验证前不迁移 1.11 布局。"
+    },
+    {
+      "id": "zr_sec4_device_trees",
+      "question": "按公开内核的双 phandle 默认设置，pt1 和 pt0 分别编译为 3845、3168 字节，符合两个假设槽位。pt0 与社区 1.11 的完整 DTS 重编译结果相同。尚无 C 2.00 分区内的真实表项或 FDT 内容，尺寸不能确认顺序、位置或二进制身份。",
+      "next_step": "用 python tools/zr200_dtb_reference.py --check 复算公开对照；有独立同版 sec4 样本及可追溯 SHA-256 后，加 --sec4-sha256 核对实际表项和两份 DTB。单独确认分区来源与 CRC。"
+    },
+    {
+      "id": "zr_cpio_prefix",
+      "question": "第 9 项声明长度与公开 CA 参考包同为 200061 字节，但解压样本仅 [12136,120304) 与该参考逐字节匹配，随后出现分歧且数据后填充非零。按零填充要求连续前缀仅 8 项。[212756,213392) 另有 3 项结构连续，不能跨缺口合并。",
+      "next_step": "用 python tools/zr200_linux_reference.py --check 复核公开对照。需独立同版完整 gzip 的 EOF、CRC 和解压尺寸区分构建差异与样本损坏。解压坐标不是固件文件偏移。"
+    },
+    {
+      "id": "zr_default_initramfs",
+      "question": "356 字节 dev 样本的三个节点与公开 Linux 默认 initramfs 清单一致。公开配置允许另载 gzip initrd；这不证明出厂内核使用该配置，也未证明外部 rootfs 或 NISI 分界。",
+      "next_step": "取得独立的 C 2.00 Linux 分区后，先解析实际子镜像表，再分别核对默认归档所属范围、外部归档范围与结束标记。不要将两个 CPIO 样本拼接。"
+    },
+    {
+      "id": "zr_qemu_version_compatibility",
+      "question": "qemu-system-aarch64 -machine help 将 nikon-zr-lab 标为 C 1.11；其对 C 2.00 的适用性未验证。",
+      "next_step": "后续按模拟器版本与上游兼容性说明复核。无固件基线不可替代版本兼容性证据。"
+    },
+    {
+      "id": "zr_memory_map",
+      "question": "ZR C 2.00 的地址空间与文件偏移映射尚未验证。",
+      "next_step": "仅在后续获准的离线研究中用本版本的独立证据确认；禁止沿用其他机型的地址。"
+    },
+    {
+      "id": "resource_dependent_runs",
+      "question": "需要外部私有资源的模拟器场景尚未验证。",
+      "next_step": "本阶段只跑无固件测试。仅在后续场景确需且缺少 --resources 时确认本地路径。"
+    }
+  ]
+}

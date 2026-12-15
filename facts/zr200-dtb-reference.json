@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "container_sha256": "3a0fc6a5d1de5db10075e12e9754a83717fb63457897d5c6d1f9a74db4612c50",
+  "linux_source_sha256": "b52b42cebe93f154ddc080aa1be3bae519c45c6537286f8c60f0f2bd0d0785e4",
+  "hypothesis_sha256": "e562240c6a792794e2e6e1b7026d50e471d1fa8b53240287fbf0815fb234ad3e",
+  "builds": {
+    "nikon-xxx.dts": {
+      "source_sha256": "71a0a7fb735ff56812d90fba2b1082e45ff9278554385aa182d97e074e42fbdc",
+      "both": {
+        "size_bytes": 3113,
+        "sha256": "b5f9b7c6b822ad08ec07a959b1a9d84b2e9f40bd35f43ed91974959f502e9bc4",
+        "warnings": [
+          "unit_address_format",
+          "unit_address_vs_reg"
+        ]
+      },
+      "epapr": {
+        "size_bytes": 3043,
+        "sha256": "46ae5bfe74477ea624ef379b83a137a11b24cbe82fc5415fe34ced5151e0a451",
+        "warnings": [
+          "unit_address_format",
+          "unit_address_vs_reg"
+        ]
+      }
+    },
+    "nikon-xxx_pt0.dts": {
+      "source_sha256": "90f7b68c85a6eab8ae1205bd15b0c3b10e0b33a09c17cfed01e7b6a7ece417fd",
+      "both": {
+        "size_bytes": 3168,
+        "sha256": "bd0570964495d5609e47b05a9f7b7158a0cc6714714f539f75e8dd90afe8dce3",
+        "warnings": [
+          "unit_address_format",
+          "unit_address_vs_reg"
+        ]
+      },
+      "epapr": {
+        "size_bytes": 3098,
+        "sha256": "844cccce9bd75f989e9538a7bc3f1c43367b0ceb5743c57fc3305d87094a1f6a",
+        "warnings": [
+          "unit_address_format",
+          "unit_address_vs_reg"
+        ]
+      }
+    },
+    "nikon-xxx_pt1.dts": {
+      "source_sha256": "911f2e5d7a2b4de283b8fb9b1c7a654dd38e125670b692ba1d7068265e73044f",
+      "both": {
+        "size_bytes": 3845,
+        "sha256": "feb9167473eecc85c82b8fb4967f46d73ae0f6ecb4b3e2e11f7691a30c6f9d37",
+        "warnings": [
+          "spi_bus_reg",
+          "unit_address_format",
+          "unit_address_vs_reg"
+        ]
+      },
+      "epapr": {
+        "size_bytes": 3759,
+        "sha256": "f9363e1edd84ada142a360b319a3decab4521e7aeab76fe0b1af79bfa7f8f56c",
+        "warnings": [
+          "spi_bus_reg",
+          "unit_address_format",
+          "unit_address_vs_reg"
+        ]
+      }
+    }
+  },
+  "slots": [
+    {
+      "id": "dtb1",
+      "status": "hypothesis",
+      "size_match": "nikon-xxx_pt1.dts",
+      "start_sector": 13364,
+      "sector_count": 2,
+      "byte_size": 3845
+    },
+    {
+      "id": "dtb2",
+      "status": "hypothesis",
+      "size_match": "nikon-xxx_pt0.dts",
+      "start_sector": 13366,
+      "sector_count": 2,
+      "byte_size": 3168
+    }
+  ],
+  "community_c111_source_sha256": "87c2a9cbfc065628a9323a494f6502f3facaa4eb9308f087dc39ea220dfb2cbb",
+  "community_c111_build": {
+    "size_bytes": 3168,
+    "sha256": "bd0570964495d5609e47b05a9f7b7158a0cc6714714f539f75e8dd90afe8dce3",
+    "warnings": [
+      "clocks_property",
+      "unit_address_format",
+      "unit_address_vs_reg"
+    ]
+  },
+  "evidence": [
+    {
+      "command": "python tools/zr200_dtb_reference.py --check"
+    }
+  ]
+}
