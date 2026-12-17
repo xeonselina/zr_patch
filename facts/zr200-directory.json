@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "generated": "2026-12-15",
+  "stage": "stage0-key-rotation-check",
+  "target": {
+    "file": "ZR__0200.bin",
+    "size_bytes": 118069856,
+    "sha256": "3a0fc6a5d1de5db10075e12e9754a83717fb63457897d5c6d1f9a74db4612c50",
+    "version": "Nikon ZR C 2.00"
+  },
+  "ROTATED": false,
+  "rotated_evidence": {
+    "method": "parse_modern_directory() with DIR_KEYSTREAM_208 from fdkevin0/nikon-firmware-tools (firmware decode/z-series/tools/decrypt_zr_stream.py)",
+    "tool_commit": "fdkevin0/nikon-firmware-tools@main (cloned 2026-12-15, depth 1)",
+    "geometry_valid": true,
+    "platform_model_detected": "2210 (Nikon ZR)",
+    "section_names_valid": true,
+    "reserved_fields_all_zero": true,
+    "note": "Five sections with valid 2210 filenames, monotonic 16B-aligned offsets and complete body coverage cannot arise from wrong keystream; fleet key+IV unchanged for ZR C 2.00."
+  },
+  "section_count": 5,
+  "header_length": 208,
+  "sections": [
+    {
+      "index": 0,
+      "name": "ex2210_010100.b",
+      "description": "Microcontroller (MCU) bootloader / power management",
+      "payload_offset": 208,
+      "file_offset": 816,
+      "size": 524290,
+      "changed_vs_1_11": false,
+      "note": "Same name/size/offset as ZR 1.11; identical keystream => ciphertext expected byte-identical to 1.11 section 0."
+    },
+    {
+      "index": 1,
+      "name": "_tps00_1500.bin",
+      "description": "Touch panel controller firmware",
+      "payload_offset": 524512,
+      "file_offset": 525120,
+      "size": 261122,
+      "changed_vs_1_11": false,
+      "note": "Same name/size/offset as 1.11."
+    },
+    {
+      "index": 2,
+      "name": "eg2210_0200i0.b",
+      "description": "EXPEED 7 AArch64 Main OS",
+      "payload_offset": 785648,
+      "file_offset": 786256,
+      "size": 89067223,
+      "changed_vs_1_11": true,
+      "note": "Grew +909,872 B vs 1.11 (88,157,351 B). Payload offset unchanged (785,648), so prefix keystream from 1.11 recovery applies at same offsets; layout shift risk increases deeper into the section."
+    },
+    {
+      "index": 3,
+      "name": "vr2210_010000.b",
+      "description": "Vibration Reduction (IBIS / VR) controller firmware",
+      "payload_offset": 89852880,
+      "file_offset": 89853488,
+      "size": 838664,
+      "changed_vs_1_11": false,
+      "note": "Same name/size as 1.11; offset shifted +909,872 B due to section 2 growth."
+    },
+    {
+      "index": 4,
+      "name": "li2210_0200i0.b",
+      "description": "Linux kernel + CPIO rootfs + DTBs (NISI container)",
+      "payload_offset": 90691552,
+      "file_offset": 90692160,
+      "size": 27377666,
+      "changed_vs_1_11": true,
+      "note": "Size IDENTICAL to 1.11 (27,377,666 B) despite version bump; likely minor content change. Offset shifted +909,872 B."
+    }
+  ]
+}

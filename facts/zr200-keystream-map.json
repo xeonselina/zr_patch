@@ -1,0 +1,131 @@
+{
+  "generated": "2026-12-15",
+  "target": {
+    "file": "ZR__0200.bin",
+    "sha256": "3a0fc6a5d1de5db10075e12e9754a83717fb63457897d5c6d1f9a74db4612c50"
+  },
+  "keystream_model": "AES-256-CTR fleet-shared; K(x) by file offset; ROTATED=false (see zr200-directory.json)",
+  "oracle": {
+    "value_oracle": "Z8 3.12 eg (81,807,711 B) + Z9 5.33 eg (81,823,631 B) plaintext at delta 0x31C1C, invariant-checked",
+    "oracle_source": "self-decrypted via nikon-fw-key-tool XOR tables (recovered locally from Z_8_0312+Z7_2_0170+Z_6_0380+Z_50_0260; T1/T2/T3 hashes match published)"
+  },
+  "peers": [
+    "Z_f_0301.bin",
+    "Z6_3_0201.bin",
+    "Z5_2_0120.bin",
+    "Z50_2_0111.bin"
+  ],
+  "recovered_regions": [
+    {
+      "region": "directory",
+      "file_range": "0x280..0x350",
+      "status": "confirmed",
+      "method": "DIR_KEYSTREAM_208 (fdkevin0)",
+      "evidence": "geometry_valid=true, 5 sections, model 2210"
+    },
+    {
+      "region": "sec2_mainos_prefix",
+      "file_range": "0xBFF70..0x4BFF70",
+      "status": "mixed",
+      "confirmed_bytes": 521972,
+      "provisional_bytes": 473896,
+      "evidence": "reset vector disassembly: mrs x0,mpidr_el1; 402 insns / 0 invalid in first 64KB (capstone)",
+      "artifact": "recovered/zr200_mainos_prefix_4mb.bin"
+    },
+    {
+      "region": "sec2_mainos_full",
+      "file_range": "0xBFF70..0x4E8A6B3",
+      "status": "mixed",
+      "confirmed_bytes": 10774039,
+      "confirmed_zero": 10663957,
+      "confirmed_code": 110082,
+      "provisional_bytes": 3204963,
+      "artifact": "recovered/zr200_mainos_full.bin + zr200_mainos_conf.npy",
+      "note": "LIMIT bounded by Z8/Z9 eg oracle length; last ~7.5MB of sec2 not attempted"
+    },
+    {
+      "region": "sec4_rootfs_gzip_prefix",
+      "file_range": "0x05BE48DB..0x05C02FD2",
+      "status": "confirmed",
+      "method": "Z6_3_0201 zero-plaintext XOR + Deflate self-validation (byte-precise bisect)",
+      "valid_compressed": 124653,
+      "decompressed": 230187,
+      "evidence": "gzip hdr 1f8b0800000000000203; CPIO newc 070701; 9 entries (etc/ssl..., ca-certificates.crt truncated)",
+      "artifact": "recovered/zr200_rootfs_prefix.cpio + zr200_rootfs_inventory.json"
+    },
+    {
+      "region": "sec4_cpio_devnodes",
+      "file_range": "0x05BD5918..0x05BD5A7C",
+      "status": "confirmed",
+      "method": "Z6_3_0201 zero-plaintext XOR",
+      "evidence": "newc CPIO: dev, dev/console, root, TRAILER!!! (356 B)",
+      "artifact": "recovered/zr200_cpio_plain.bin"
+    },
+    {
+      "region": "sec4_nisi_header",
+      "file_range": "0x0567DA40..0x0567DA80",
+      "status": "hypothesized",
+      "method": "structure inference from Z8 3.12 / Z9 5.33 li headers (decrypted)",
+      "hypothesis": "rel 0..27 fill, rel 28-29 CRC16, rel 30-33 'NISI', rel 46-49 LE u32 subimage count=4, rel 50+ ASCII version '020000'",
+      "note": "no peer zero-window at this file range (bridge collapsed: ZR sec4 pushed past Z6III li start); validation pending subimage table parse",
+      "expected_rootfs_start_sector": 2769
+    },
+    {
+      "region": "sec4_dtb1_dtb2",
+      "status": "unresolved",
+      "note": "no peer zero-window at expected offsets; 1.11 layout had DTB1@27,369,472 (3845B) DTB2@27,373,568 (3168B) section-relative; Stage 2 item"
+    },
+    {
+      "region": "111_li_lead+NISI+kernel_zeros+rootfs",
+      "status": "confirmed",
+      "method": "self-hosted fdkevin0 pipeline: VR bridge (469,184 B incl NISI header), Z8/Z9-li kernel zero spans (+657,080 B), rootfs via Z6_3_0200 (118,920 B -> 212,347 B CPIO, matches published 118,930/212,347)",
+      "artifact": "recovered/zr111_li_lead.bin, zr111_keystream.pkl",
+      "nisi_format": "rel0 'NISI'; rel0x10 u32LE count=4; rel0x14 ascii version; rel0x20: 4x16B entries [start_sector u32LE][sector_count u32LE][byte_size u32LE][reserved]"
+    },
+    {
+      "region": "sec4_nisi_header_200",
+      "status": "high_confidence_hypothesis",
+      "previous": "hypothesized",
+      "validation": "sector arithmetic closes byte-exact: kernel(1,2768) + rootfs(2769,10595) + dtb1(13364,2) + dtb2(13366,2) = sector 13368 -> 27,377,664 B = section size - 2 (CRC16 trailer); rootfs start sector 2769 independently anchored by recovered gzip at li-rel 0x566E9B",
+      "artifact": "recovered/zr200_nisi_hypothesis.json"
+    },
+    {
+      "region": "sec0_mcu (1.11==2.00)",
+      "status": "padding_confirmed",
+      "confirmed_bytes": 269922,
+      "of": 524290,
+      "note": "mostly zero padding; MCU code differs across models, oracle weak; deprioritized",
+      "artifact": "recovered/zr111_sec0_dec.bin"
+    }
+  ],
+  "next": [
+    "Stage 2: section-4 alignment analysis (ZR 2.00 vs peers li-relative), NISI table parse via hypothesized header ks",
+    "Stage 2: obtain ZR 1.11 (wayback/community) for direct cross-version XOR of sec2/sec4",
+    "Stage 2: extend sec2 coverage past oracle limit using padding consensus"
+  ],
+  "updated": "2026-12-15 stage2",
+  "donors_added": {
+    "ZR__0111.bin": {
+      "sha256": "de1eb5af56568e4921a0eb5e50942f06a6c00205f76dd9d2a4e42364d7476e93",
+      "size": 117159984,
+      "source": "user-provided (matches fdkevin0 published hash)"
+    },
+    "Z6_3_0200.bin": {
+      "sha256": "b5c08335dc79d3d36d7bad0976434134db8ce160886d1c8c2935f3b185bcdbc9",
+      "size": 117641453,
+      "source": "user-provided"
+    }
+  },
+  "cross_version": {
+    "sec0_sec1": "100% identical ciphertext 1.11<->2.00 (plaintext identical)",
+    "sec2": "49.56% identical at same file offsets; 4 runs >=1MB (10.09/9.23/3.51/3.20 MB)",
+    "sec3_vr": "same version name but content differs (0.4%) - deprioritized",
+    "sec4_li": "content differs (0.39%); 1.11 value is keystream-at-file-offset, not content donor"
+  },
+  "open_items": [
+    "updater module hunting in Main OS islands (8B digest suffix + RSA-2048 pubkey for repack self-sufficiency)",
+    "2.00 DTB contents (locations pinned: li-rel 27,369,472 + 27,373,568; contents unrecovered, 1.11 device_tree_1.dts available as reference)",
+    "sec2 coverage beyond 81.6MB oracle limit",
+    "sec4 kernel/rootfs deeper recovery via alignment chaining"
+  ]
+}

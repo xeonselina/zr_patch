@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "generated": "2026-12-15",
+  "stage": "A-updater-digest-suffix",
+  "summary": "Legacy digest scheme cracked and double-validated. New-gen suffix hypothesis established with fleet-shared seed; ZR params pending ChkLib code recovery or community validation.",
+
+  "legacy_scheme_validated": {
+    "formula": "digest = SHA1(decrypted_body || K8); K8 = seed XOR k(a,b,mul)",
+    "keystream": "acc=b; repeat 8: acc=(acc+step)&0xFFFFFFFF, out+=acc&0xFF, step+=a; initial step=(a*mul)&0xFFFFFFFF",
+    "seed_location_rule": "8 bytes at offset (SHA-1 IV literal 0123456789abcdef LE) - 24, inside the FirmwareChkLib data block (followed by '..\\SRC\\FirmwareChkLib.c')",
+    "seed_fleet_shared": "138c3f279ade6b59 (byte-identical in Z8 3.12 eg@0x4a2a410 and Z9 5.33 eg@0x3c932b0; whole ±1KB ChkLib neighborhood byte-identical between the two models)",
+    "multipliers_observed": ["0x260"],
+    "validations": [
+      {
+        "model": "Z8 C 3.12",
+        "params": {"mul": "0x260", "a": 127, "b": 223},
+        "K8": "6c12037e6fcec19a",
+        "check": "SHA1(Z_8_0312.dec[0x20:] || K8) == Z_8_0312.bin[:20]",
+        "result": "MATCH (2026-12-15, tools/zr200_suffix_bruteforce.py)"
+      },
+      {
+        "model": "Z9 C 5.33",
+        "params": {"mul": "0x260", "a": 149, "b": 221},
+        "K8": "aebe03fc95065d70",
+        "check": "SHA1(Z_9_0533.dec[0x20:] || K8) == Z_9_0533.bin[:20]",
+        "result": "MATCH (2026-12-15)"
+      }
+    ],
+    "note": "(a,b) are per-model parameters, NOT the seed. Method per WonderLantern solve_signature_e7.py, independently reproduced."
+  },
+
+  "newgen_hypothesis": {
+    "formula": "digest[0x240..0x254] = SHA1(plaintext_body[0x260:] || suffix); suffix = seed XOR k(a_model,b_model,mul) (same construction as legacy)",
+    "seed_hypothesis": "138c3f279ade6b59 (fleet-shared, pending confirmation from ZR/Z6III ChkLib data block)",
+    "candidate_space": "2 muls * 256 * 256 = 131,072 suffixes per model; single-thread validation ~seconds with SHA-1 state reuse (tools/zr200_suffix_bruteforce.py)",
+    "validation_requirement": "full plaintext body (118MB) OR the AES key+IV to build it; neither currently held",
+    "zr_suffix": "UNKNOWN - candidate generation ready, validation pending"
+  },
+
+  "chKlib_findings": {
+    "z8_chKlib_block": "eg 0x4a2a400..0x4a2a480: [14B high-entropy][pad][seed 8B][16 zeros][SHA-1 IV 8B]['..\\SRC\\FirmwareC hkLib.c\\0'][0x80][00000070]...",
+    "z8_iv_offset": "0x4a2a428 (unique in Z8 eg)",
+    "z9_chKlib_offset": "0x3c932c8 (eg internal layouts differ between models; ChkLib NOT at same eg-relative position)",
+    "zr200_chKlib": "NOT in recovered Main OS islands (expected near eg tail ~95% depth; that region is unrecovered - per-model tail misalignment defeats file-offset consensus)",
+    "reference_mechanism_unresolved": "seed/IV/string block has no mov/movk or adrp references from Z8 eg code under base 0x40160000; likely belongs to a separately-mapped component (loader/overlay). Ghidra follow-up needed."
+  },
+
+  "attempted_and_ruled_out": [
+    "ADRP+ADD / ADRP+LDR / mov-movk chain / LE32+LE64 pointer-table scans for FirmwareManagement & ChkLib strings in Z8 eg under two base assumptions - zero refs (Z8 Main OS uses no adrp; references unresolved)",
+    "peer ciphertext consensus at ChkLib depth (file 0x5500000..0x5D00000): models' eg tails misaligned, >=4-way agreement only 54KB scattered - insufficient",
+    "ZR 1.11<->2.00 identical runs: all in first 45MB, ChkLib depth not covered"
+  ],
+
+  "next_actions": [
+    "Community (fastest): hand tools/zr200_suffix_bruteforce.py + this file to RdWing/WonderLantern/Ying - any holder of new-gen key+IV can validate all 131,072 candidates in seconds and read off ZR/Z6III (a,b)",
+    "Ghidra session: load z8_0312_eg.bi @0x40160000, let auto-analysis resolve ChkLib data block xrefs, understand reference mechanism, locate (a,b) immediates; then target-recover the same bytes in ZR 2.00",
+    "Stage B: recover ZR 2.00 eg tail (ChkLib region) via per-model content alignment or expanded peer windows"
+  ]
+}

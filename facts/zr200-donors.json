@@ -1,0 +1,54 @@
+{
+  "generated": "2026-12-15",
+  "source": "nikon download center (fw pages 584/574/601/605/586/608/607/561/557/555)",
+  "note": "Z6_3_0200 and ZR__0111 pulled by Nikon; unavailable. ZR 1.11 sha256 per fdkevin0: de1eb5af56568e4921a0eb5e50942f06a6c00205f76dd9d2a4e42364d7476e93",
+  "files": {
+    "Z50_2_0111.bin": {
+      "size": 107828357,
+      "sha256": "f1e92e1ae982a589000f1bc2bcd9e3e57613886b5b72398024ebc569bb8d7439",
+      "role": "modern_peer"
+    },
+    "Z5_2_0120.bin": {
+      "size": 108716229,
+      "sha256": "96fa8c2d735864c4c612dee498818f2e3b6911458b13ad55befcfe9ffdf35af9",
+      "role": "modern_peer"
+    },
+    "Z6_3_0201.bin": {
+      "size": 117641453,
+      "sha256": "2369c01dcc194c1b9517e91ad2ee8bab8ff03cf52635473404ce8553b59ce131",
+      "role": "modern_peer"
+    },
+    "Z7_2_0170.bin": {
+      "size": 48494024,
+      "sha256": "fc0e94f57500a1f0e287c6b9a036c81a5ffceccb8432a377d645b3fa35a19b6a",
+      "role": "legacy_oracle"
+    },
+    "Z_50_0260.bin": {
+      "size": 31972272,
+      "sha256": "69745c9e8f3156e936918e62a4a1fad18e7078e9ea3b95d8b8e08144b1542e49",
+      "role": "legacy_oracle"
+    },
+    "Z_6_0380.bin": {
+      "size": 34923366,
+      "sha256": "ff978ffdf77c58c0b861a06e16d432d5886969f3cdd05d62f6c8e82e8a4cea54",
+      "role": "legacy_oracle"
+    },
+    "Z_8_0312.bin": {
+      "size": 99051117,
+      "sha256": "d662dd9dd5da937cb418162c238065e918dcefafd47b47537c3f934d39e83037",
+      "role": "legacy_oracle",
+      "note": "decrypted -> Z_8_0312.dec; eg/li sections extracted as oracle"
+    },
+    "Z_9_0533.bin": {
+      "size": 101846611,
+      "sha256": "0ae5254917442c8f0375e7d97ffad99a01c9efc349c2398a5d08026a1e55d139",
+      "role": "legacy_oracle",
+      "note": "decrypted -> Z_9_0533.dec; eg/li sections extracted as oracle"
+    },
+    "Z_f_0301.bin": {
+      "size": 107820261,
+      "sha256": "bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6",
+      "role": "modern_peer"
+    }
+  }
+}

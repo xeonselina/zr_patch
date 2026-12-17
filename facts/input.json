@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "model": "Nikon ZR",
+  "version": "C 2.00",
+  "filename": "ZR__0200.bin",
+  "size_bytes": 118069856,
+  "sha256": "3a0fc6a5d1de5db10075e12e9754a83717fb63457897d5c6d1f9a74db4612c50",
+  "evidence": [
+    {"command": "stat -f '%z' ZR__0200.bin && shasum -a 256 ZR__0200.bin"}
+  ]
+}

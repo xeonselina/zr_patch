@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "generated": "2026-12-15",
+  "stage": "H6-fenestra-public-artifacts",
+  "source": {
+    "release": "WonderLantern/Fenestra v0.1.0 (GitHub Releases)",
+    "fxpatch_sha256": "2cd3dd3411158f4f6aa4063bf7e40487349b69b0d87a76708dcb53e4690e07aa",
+    "source_zip_sha256": "a87c7c1b496ce43d39b4e3b46e4adef4415256fba9104f705dc34327d812c480"
+  },
+  "patch_format": "fenestra.ciphertext-patch/v1: zip(manifest.json: 16 ranges offset/length/member/before_sha256/after_sha256 + ranges/*.bin ciphertext). End-user needs no keys.",
+  "zr_c110_note": "No public ZR patch; Fenestra-C110 r3 full firmware zip NOT distributed (hashes pinned in repacker.md only). Z9 patch is the only public ciphertext patch.",
+  "decryption_validation": {
+    "method": "legacy 3-table XOR (local key.json), stream pos = file offset - 0x20, sector 256B",
+    "result": "all 16 member SHA-256 match manifest; core plaintext 256/256 valid AArch64 in first 1KB"
+  },
+  "core_binary": {
+    "file": "recovered/fenestra_r3/range_000844052.bin",
+    "size": 264661,
+    "va": "0x401A0000 (matches z63-c201 documented core placement exactly)",
+    "markers": [
+      "FENESTRA/",
+      "FXP2",
+      "FXI1",
+      "FXL3",
+      ".wlm",
+      "SOFTWARE PANIC INTERRUPT"
+    ],
+    "capability_strings_sample": [
+      "rtos.semaphore.wait",
+      "rtos.irq.limit",
+      "rtos.irq.pending.is-set",
+      "rtos.mutex.create",
+      "mmu.claimed-spans",
+      "rtos.mmu.context.unmap",
+      "camera.card.stream",
+      "camera.ui.bounds.set",
+      "Search modules",
+      "Incompatible",
+      "text.banks"
+    ]
+  },
+  "hook_mechanics": {
+    "pattern_4byte": "single 'b' at hook site, backward branch to guard/core zone (all targets in/near 0x401A0000-0x40200000)",
+    "pattern_medium": "trampoline: 'bl <backward>' + arg reshuffle (mov w2,w0; mov x0,x26/x21/x23/x22; mov w1,w19)",
+    "hook_sites": [
+      {
+        "file_off": 2475664,
+        "va_guess": "0x4032e57c",
+        "word": "0x17fa7932",
+        "insn": "b #0xffffffffffe9e4c8",
+        "branch_target_va": "-0x161b38",
+        "branch_target_va_computed": "0x401cca44",
+        "target_in_core_region": true
+      },
+      {
+        "file_off": 2642288,
+        "va_guess": "0x4035705c",
+        "word": "0x17fa0ae0",
+        "insn": "b #0xffffffffffe82b80",
+        "branch_target_va": "-0x17d480",
+        "branch_target_va_computed": "0x401d9bdc",
+        "target_in_core_region": true
+      },
+      {
+        "file_off": 3005272,
+        "va_guess": "0x403afa44",
+        "word": "0x17f870fa",
+        "insn": "b #0xffffffffffe1c3e8",
+        "branch_target_va": "-0x1e3c18",
+        "branch_target_va_computed": "0x401cbe2c",
+        "target_in_core_region": true
+      },
+      {
+        "file_off": 3163948,
+        "va_guess": "0x403d6618",
+        "word": "0x17f7d7af",
+        "insn": "b #0xffffffffffdf5ebc",
+        "branch_target_va": "-0x20a144",
+        "branch_target_va_computed": "0x401cc4d4",
+        "target_in_core_region": true
+      },
+      {
+        "file_off": 11745320,
+        "va_guess": "0x40c05714",
+        "word": "0x17d7545d",
+        "insn": "b #0xffffffffff5d5174",
+        "branch_target_va": "-0xa2ae8c",
+        "branch_target_va_computed": "0x401da888",
+        "target_in_core_region": true
+      },
+      {
+        "file_off": 13188012,
+        "va_guess": "0x40d65a98",
+        "word": "0x17d19cd2",
+        "insn": "b #0xffffffffff467348",
+        "branch_target_va": "-0xb98cb8",
+        "branch_target_va_computed": "0x401ccde0",
+        "target_in_core_region": true
+      }
+    ],
+    "large_patches": [
+      {
+        "file_off": 2207056,
+        "len": 6807,
+        "va": "0x402C845C"
+      },
+      {
+        "file_off": 7403848,
+        "len": 5596,
+        "va": "0x407BB6D4"
+      }
+    ],
+    "range0": "offset 0, 20B = header digest replacement",
+    "range15": "file 82,405,537, 2B = section CRC16 fix"
+  },
+  "implications_for_zr_c200": [
+    "core placement convention 0x401A0000 confirmed across Z9/Z6III - candidate for ZR pending DRAM copy window check",
+    "hook = single backward branch into guard zone; guard preserves calling convention",
+    "capability string catalog = native binding surface to locate in ZR 2.00 Main OS",
+    "patch format v1 is the zr-c200 distribution vehicle"
+  ]
+}

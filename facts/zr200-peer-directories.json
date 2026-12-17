@@ -1,0 +1,181 @@
+{
+  "ZR__0200.bin": {
+    "size": 118069856,
+    "platform_model": "2210 (Nikon ZR)",
+    "geometry_valid": true,
+    "sections": [
+      {
+        "index": 0,
+        "name": "ex2210_010100.b",
+        "file_offset": 816,
+        "size": 524290
+      },
+      {
+        "index": 1,
+        "name": "_tps00_1500.bin",
+        "file_offset": 525120,
+        "size": 261122
+      },
+      {
+        "index": 2,
+        "name": "eg2210_0200i0.b",
+        "file_offset": 786256,
+        "size": 89067223
+      },
+      {
+        "index": 3,
+        "name": "vr2210_010000.b",
+        "file_offset": 89853488,
+        "size": 838664
+      },
+      {
+        "index": 4,
+        "name": "li2210_0200i0.b",
+        "file_offset": 90692160,
+        "size": 27377666
+      }
+    ]
+  },
+  "Z6_3_0201.bin": {
+    "size": 117641453,
+    "platform_model": "2010 (Nikon Z 6III)",
+    "geometry_valid": true,
+    "sections": [
+      {
+        "index": 0,
+        "name": "ex2010_0200a0.bi",
+        "file_offset": 816,
+        "size": 524290
+      },
+      {
+        "index": 1,
+        "name": "_tpj01_0210.bin",
+        "file_offset": 525106,
+        "size": 57346
+      },
+      {
+        "index": 2,
+        "name": "eg2010_0201i0.bi",
+        "file_offset": 582452,
+        "size": 88830367
+      },
+      {
+        "index": 3,
+        "name": "vr2010_010000.bi",
+        "file_offset": 89412819,
+        "size": 838664
+      },
+      {
+        "index": 4,
+        "name": "li2010_0201i0.bi",
+        "file_offset": 90251483,
+        "size": 27389954
+      }
+    ]
+  },
+  "Z5_2_0120.bin": {
+    "size": 108716229,
+    "platform_model": "2270 (Nikon Z 5 II)",
+    "geometry_valid": true,
+    "sections": [
+      {
+        "index": 0,
+        "name": "ex2270_010000.bi",
+        "file_offset": 816,
+        "size": 524290
+      },
+      {
+        "index": 1,
+        "name": "_tpj01_0210.bin",
+        "file_offset": 525106,
+        "size": 57346
+      },
+      {
+        "index": 2,
+        "name": "eg2270_0120i0.bi",
+        "file_offset": 582452,
+        "size": 79915383
+      },
+      {
+        "index": 3,
+        "name": "vr2270_010000.bi",
+        "file_offset": 80497835,
+        "size": 838664
+      },
+      {
+        "index": 4,
+        "name": "li2270_0120i0.bi",
+        "file_offset": 81336499,
+        "size": 27379714
+      }
+    ]
+  },
+  "Z50_2_0111.bin": {
+    "size": 107828357,
+    "platform_model": "2295 (Nikon Z 50 II)",
+    "geometry_valid": true,
+    "sections": [
+      {
+        "index": 0,
+        "name": "ex2295_010300.bi",
+        "file_offset": 784,
+        "size": 524290
+      },
+      {
+        "index": 1,
+        "name": "_tpt01_0090.bin",
+        "file_offset": 525074,
+        "size": 45034
+      },
+      {
+        "index": 2,
+        "name": "eg2295_011100.bi",
+        "file_offset": 570108,
+        "size": 79878519
+      },
+      {
+        "index": 3,
+        "name": "li2295_011100.bi",
+        "file_offset": 80448627,
+        "size": 27379714
+      }
+    ]
+  },
+  "Z_f_0301.bin": {
+    "size": 107820261,
+    "platform_model": "2110 (Nikon Z f)",
+    "geometry_valid": true,
+    "sections": [
+      {
+        "index": 0,
+        "name": "ex2110_0200d0.bi",
+        "file_offset": 816,
+        "size": 524290
+      },
+      {
+        "index": 1,
+        "name": "_tpj01_0210.bin",
+        "file_offset": 525106,
+        "size": 57346
+      },
+      {
+        "index": 2,
+        "name": "eg2110_030100.bi",
+        "file_offset": 582452,
+        "size": 79144343
+      },
+      {
+        "index": 3,
+        "name": "vr2110_010200.bi",
+        "file_offset": 79726795,
+        "size": 838664
+      },
+      {
+        "index": 4,
+        "name": "li2110_030100.bi",
+        "file_offset": 80565459,
+        "size": 27254786
+      }
+    ]
+  }
+}
